@@ -3,10 +3,10 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Cognition Partner Experience — Page3 | Cognition Partner</title>
+  <title>Cognition Partner Experience — Page10 | Cognition Partner</title>
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Cognition Partner — Page 3">
-  <meta property="og:description" content="Cognition Partner page 3">
+  <meta property="og:title" content="Cognition Partner — Your Cognition System">
+  <meta property="og:description" content="Cognition Partner — Your Cognition System">
   <meta property="og:url" content="https://cognitionpartner.ai/">
   <meta property="og:site_name" content="Cognition Partner">
 
@@ -22,7 +22,7 @@
   <meta name="theme-color" content="#2f5e4f">
   
 
-  <link rel="stylesheet" href="./styles.css?v=20261026-size-match-p3-3">
+  <link rel="stylesheet" href="./styles.css?v=20261026-layout-listen-cue-1">
 
 <!-- CP_R2_JOURNEY_10_LIVE: final authority after styles.css -->
 <style id="cp-journey-10-live">
@@ -381,6 +381,107 @@
     }
   }
 </style>
+<!-- CP_P10_CARD_DOMAINS_LIVE: dial full-card hit squares -->
+<style id="cp-p10-card-domains-live">
+  :root {
+    /* Full-card hit domains over the three cubes on p10
+       (percent of page-card / contained art frame) */
+    --cp-p10-card-top: calc(31.6% + 20px); /* +20px down */
+    --cp-p10-card-h: 39.0%;
+    --cp-p10-card-w: 29.0%;
+    --cp-p10-card1-left: 5.0%;   /* 1 PARTNER */
+    --cp-p10-card2-left: 35.5%;  /* 2 PARTNER + HOST */
+    --cp-p10-card3-left: 66.0%;  /* 3 COGNITION TEAM */
+    /* Match art-card corner radius on squares 1/2/3 */
+    --cp-p10-card-radius: 22px;
+  }
+  html body.cp-page10 .cp-p10-card-hit {
+    position: absolute !important;
+    top: var(--cp-p10-card-top) !important;
+    width: var(--cp-p10-card-w) !important;
+    height: var(--cp-p10-card-h) !important;
+    z-index: 9 !important;
+    display: block !important;
+    box-sizing: border-box !important;
+    border-radius: var(--cp-p10-card-radius) !important;
+    background: transparent !important;
+    border: 0 solid transparent !important; /* no gold ring */
+    box-shadow: none !important;
+    outline: none !important;
+    text-decoration: none !important;
+    cursor: pointer !important;
+    pointer-events: auto !important;
+    /* hide any legacy pill chrome if class mixed */
+    transform: none !important;
+    filter: none !important;
+    opacity: 1 !important;
+  }
+  html body.cp-page10 .cp-p10-card-hit--partner { left: var(--cp-p10-card1-left) !important; }
+  html body.cp-page10 .cp-p10-card-hit--host { left: var(--cp-p10-card2-left) !important; }
+  html body.cp-page10 .cp-p10-card-hit--team { left: var(--cp-p10-card3-left) !important; }
+  html body.cp-page10 .cp-p10-card-hit-sr {
+    position: absolute !important;
+    width: 1px !important;
+    height: 1px !important;
+    padding: 0 !important;
+    margin: -1px !important;
+    overflow: hidden !important;
+    clip: rect(0, 0, 0, 0) !important;
+    white-space: nowrap !important;
+    border: 0 !important;
+  }
+  /* Hover: keep selectable feel WITHOUT gold border ring */
+  html body.cp-page10 .cp-p10-card-hit:hover,
+  html body.cp-page10 .cp-p10-card-hit:focus-visible {
+    background: rgba(255, 248, 230, 0.04) !important;
+    border: 0 solid transparent !important;
+    border-color: transparent !important;
+    box-shadow: none !important;
+    outline: none !important;
+  }
+  html body.cp-page10 .cp-p10-card-hit:focus-visible {
+    /* accessibility: soft non-gold focus, no square gold rim */
+    outline: 2px solid rgba(125, 211, 252, 0.55) !important;
+    outline-offset: 3px !important;
+    border-radius: var(--cp-p10-card-radius) !important;
+  }
+  html body.cp-page10 .cp-p10-card-hit:active {
+    background: rgba(255, 248, 230, 0.07) !important;
+    border-color: transparent !important;
+    box-shadow: none !important;
+  }
+  /* Kill old EXPERIENCE CLAIRE / CLERK pills if residual CSS remains */
+  html body.cp-page10 .cp-p10-experience-link {
+    display: none !important;
+    pointer-events: none !important;
+    visibility: hidden !important;
+  }
+  /* Hit domains: invisible; gold QA rim OFF (match art ring geometry only) */
+  html body.cp-page10 .cp-p10-card-hit {
+    background: transparent !important;
+    border: 0 solid transparent !important;
+    box-shadow: none !important;
+  }
+  html body.cp-page10 .cp-p10-card-hit:hover,
+  html body.cp-page10 .cp-p10-card-hit:focus-visible {
+    background: rgba(255, 248, 230, 0.04) !important;
+    border: 0 solid transparent !important;
+    border-color: transparent !important;
+    box-shadow: none !important;
+  }
+
+  /* Per-card vertical nudges (2026-08-23)
+     1 + 2: down 10px
+     3: down 5px (and keep prior left -30px) */
+  html body.cp-page10 .cp-p10-card-hit--partner,
+  html body.cp-page10 .cp-p10-card-hit--host {
+    top: calc(var(--cp-p10-card-top) + 10px) !important;
+  }
+  html body.cp-page10 .cp-p10-card-hit--team {
+    left: calc(var(--cp-p10-card3-left) - 30px) !important;
+    top: calc(var(--cp-p10-card-top) + 5px) !important;
+  }
+</style>
 <!-- CP_CURL_WHITE_PLATE_FORCE: plate circle only -->
 <style id="cp-curl-white-plate-force">
   :root { --cp-curl-plate-px: 162px; }
@@ -412,24 +513,133 @@
   }
 </style>
 <!-- CP-SEO-FOUNDATION-START -->
-    <meta name="description" content="Cognition Partner Experience — Page3 — part of Cognition Partner, human-machine partnership for the future of human thinking.">
+    <meta name="description" content="Cognition Partner Experience — Page10 — part of Cognition Partner, human-machine partnership for the future of human thinking.">
     <meta name="robots" content="index,follow,max-image-preview:large">
-    <link rel="canonical" href="https://cognitionpartner.ai/page3.html">
+    <link rel="canonical" href="https://cognitionpartner.ai/page10.html">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Cognition Partner">
-    <meta property="og:title" content="Cognition Partner Experience — Page3 | Cognition Partner">
-    <meta property="og:description" content="Cognition Partner Experience — Page3 — part of Cognition Partner, human-machine partnership for the future of human thinking.">
-    <meta property="og:url" content="https://cognitionpartner.ai/page3.html">
+    <meta property="og:title" content="Cognition Partner Experience — Page10 | Cognition Partner">
+    <meta property="og:description" content="Cognition Partner Experience — Page10 — part of Cognition Partner, human-machine partnership for the future of human thinking.">
+    <meta property="og:url" content="https://cognitionpartner.ai/page10.html">
     <meta property="og:image" content="https://cognitionpartner.ai/apple-touch-icon.png">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Cognition Partner Experience — Page3 | Cognition Partner">
-    <meta name="twitter:description" content="Cognition Partner Experience — Page3 — part of Cognition Partner, human-machine partnership for the future of human thinking.">
+    <meta name="twitter:title" content="Cognition Partner Experience — Page10 | Cognition Partner">
+    <meta name="twitter:description" content="Cognition Partner Experience — Page10 — part of Cognition Partner, human-machine partnership for the future of human thinking.">
     <!-- CP-SEO-FOUNDATION-END -->
+<style id="cp-page-visible-guard">
+    html, body {
+      display: block !important;
+      visibility: visible !important;
+      opacity: 1 !important;
+      background: #0f1115 !important;
+      overflow: hidden !important;
+      pointer-events: auto !important;
+    }
+    body > * { visibility: visible !important; }
+    .site-wrap, .page-card, .cp-r1-card, .page-image, .cp-r1-image, main {
+      visibility: visible !important;
+      opacity: 1 !important;
+      pointer-events: auto !important;
+    }
+    .site-wrap {
+      display: flex !important;
+      height: 100dvh !important;
+      width: 100% !important;
+      max-width: none !important;
+      align-items: center !important;
+      justify-content: center !important;
+      padding: 0 !important;
+    }
+    .page-card, .cp-r1-card {
+      display: flex !important;
+      min-height: 0 !important;
+      /* width/height/transform owned by cp_viewport_fit.js (1512×982 stage) */
+      margin: 0 !important;
+    }
+    .page-image, .cp-r1-image {
+      width: 100% !important;
+      height: 100% !important;
+      object-fit: fill !important;
+      object-position: center center !important;
+      display: block !important;
+    }
+    /* Keep overlays hidden ONLY while Curl is idle. When host is active, allow modal. */
+    body:not(.curl-host-active) #clerkVoiceModal,
+    body:not(.curl-host-active) .clerk-voice-modal,
+    body:not(.curl-host-active) #clerkVoiceBackdrop,
+    body:not(.curl-host-active) .clerk-voice-backdrop,
+    body:not(.curl-host-active) #clerkFloatingLauncher,
+    body:not(.curl-host-active) .clerk-floating-launcher,
+    body:not(.curl-host-active) [class*="floating-launcher"] {
+      display: none !important;
+      pointer-events: none !important;
+      opacity: 0 !important;
+      visibility: hidden !important;
+      z-index: -1 !important;
+    }
+    body.curl-host-active #clerkVoiceModal,
+    body.curl-host-active .clerk-voice-modal {
+      display: block !important;
+      pointer-events: auto !important;
+      opacity: 1 !important;
+      visibility: visible !important;
+      z-index: 12000 !important;
+    }
+    /* 20260831 static/8700: internal backdrop is decorative — never pointer trap */
+    body.curl-host-active #clerkVoiceBackdrop,
+    body.curl-host-active .clerk-voice-backdrop {
+      display: block !important;
+      pointer-events: none !important;
+      opacity: 1 !important;
+      visibility: visible !important;
+      z-index: 0 !important;
+    }
+    body.curl-host-active #clerkVoiceStartBtn,
+    body.curl-host-active .clerk-voice-start-btn,
+    body.curl-host-active #clerkVoiceCloseBtn,
+    body.curl-host-active .clerk-voice-close,
+    body.curl-host-active #clerkVoiceFrame {
+      pointer-events: auto !important;
+      z-index: 30 !important;
+      position: relative !important;
+    }
+    /* Curl host always clickable on journey pages */
+    body[class*="cp-page"] #cpPurposeHostButton.cp-r2-purpose-host,
+    body[class*="cp-page"] .cp-r2-media-card--cream > .cp-r2-purpose-host {
+      pointer-events: auto !important;
+      cursor: pointer !important;
+    }
+  </style>
 </head>
-<body class="home-page cp-page3">
+<body class="home-page cp-page10">
   <main class="site-wrap cp-r1-wrap">
     <section class="page-card cp-r1-card">
-      <img class="page-image cp-r1-image" src="./assets/CognitionPartner_p3r6.png?cp_bg=20260820-p3-r6" alt="Cognition Partner page 3 revision 6" />
+      <img class="page-image cp-r1-image" src="./assets/CognitionPartner_p10r6.png?cp_bg=20260830-p10-hits-noborder-1" alt="Cognition Partner page 10 revision 6b — Your Cognition System with Experience CTAs" />
+      <!-- CP_P10_CARD_HIT_DOMAINS (2026-08-23)
+           Invisible full-card select domains over the three cubes:
+             1 PARTNER           -> page11 (archetypal simple partner example)
+             2 PARTNER + HOST    -> page12 Kuranda / Experience Claire
+             3 COGNITION TEAM    -> page13 Unity Energy / Experience Clerk
+           Labels live in the art; overlays are clear hit targets only.
+           Dial geometry in styles.css + cp-p10-card-domains-live. -->
+      <a class="cp-p10-card-hit cp-p10-card-hit--partner"
+         href="./page11.html?v=20260826-p11-r6-1"
+         aria-label="Open Possibility 1 — Your Partner">
+        <span class="cp-p10-card-hit-sr">Partner example</span>
+      </a>
+      <a class="cp-p10-card-hit cp-p10-card-hit--host"
+         href="./page12.html?v=20260824-p12-r6-3"
+         aria-label="Open Possibility 2 — Partner + Host">
+        <span class="cp-p10-card-hit-sr">Page 12 Kuranda Experience Claire</span>
+      </a>
+      <a class="cp-p10-card-hit cp-p10-card-hit--team"
+         href="./page13.html?v=20260830-p13-1"
+         aria-label="Open Possibility 3 — Cognition Team">
+        <span class="cp-p10-card-hit-sr">Page 13 Unity Energy Experience Clerk</span>
+      </a>
+      <!-- /CP_P10_CARD_HIT_DOMAINS -->
+
+<!-- Page 10 journey: Your Cognition System. Chrome cloned from page9 master. Experience CTAs package in assets/page10-saved/. -->
       <div class="cp-r1-top-card cp-r2-top-card" aria-label="Cognition Partner top navigation">
         <a class="cp-r1-brand-lockup cp-r1-brand-lockup--top cp-r2-brand-lockup" href="./index.html" aria-label="Cognition Partner home">
           <img class="cp-r1-brand-lockup-logo" src="./CP_fatLOGOclear_60716.png?v=20260817-header-logo-dark" alt="" aria-hidden="true" />
@@ -441,7 +651,7 @@
         <div class="cp-r2-top-main">
           <nav class="cp-r2-journey" aria-label="The Journey">
             <div class="cp-r2-journey-heading">THE JOURNEY</div>
-                                                <div class="cp-r2-journey-track" data-active="3">
+                                                <div class="cp-r2-journey-track" data-active="10">
               <span class="cp-r2-journey-line" aria-hidden="true"></span>
               <span class="cp-r2-journey-line-progress" aria-hidden="true"></span>
               <a class="cp-r2-journey-step is-complete" href="./index.html?v=20260817-journey-numbered-r2" aria-label="Go to step 01: YOUR PARTNER" data-step="1">
@@ -452,35 +662,35 @@
                 <span class="cp-r2-journey-dot" aria-hidden="true"><span class="cp-r2-journey-num">2</span></span>
                 <span class="cp-r2-journey-step-label">02 · CONTINUOUS REASONING</span>
               </a>
-              <a class="cp-r2-journey-step is-active" href="./page3.html?v=20260817-journey-numbered-r2" aria-label="Go to step 03: OPERATING SYSTEM" aria-current="step" data-step="3">
+              <a class="cp-r2-journey-step is-complete" href="./page3.html?v=20260817-journey-numbered-r2" aria-label="Go to step 03: OPERATING SYSTEM" data-step="3">
                 <span class="cp-r2-journey-dot" aria-hidden="true"><span class="cp-r2-journey-num">3</span></span>
                 <span class="cp-r2-journey-step-label">03 · OPERATING SYSTEM</span>
               </a>
-              <a class="cp-r2-journey-step" href="./page4.html?v=20260828-p4-r6-1" aria-label="Go to step 04: LIVING LIBRARY" data-step="4">
+              <a class="cp-r2-journey-step is-complete" href="./page4.html?v=20260828-p4-r6-1" aria-label="Go to step 04: LIVING LIBRARY" data-step="4">
                 <span class="cp-r2-journey-dot" aria-hidden="true"><span class="cp-r2-journey-num">4</span></span>
                 <span class="cp-r2-journey-step-label">04 · LIVING LIBRARY</span>
               </a>
-              <a class="cp-r2-journey-step" href="./page5.html?v=20260828-p5-r6-1" aria-label="Go to step 05: Partner Growth" data-step="5">
+              <a class="cp-r2-journey-step is-complete" href="./page5.html?v=20260828-p5-r6-1" aria-label="Go to step 05: Partner Growth" data-step="5">
                 <span class="cp-r2-journey-dot" aria-hidden="true"><span class="cp-r2-journey-num">5</span></span>
                 <span class="cp-r2-journey-step-label">05 · PARTNER GROWTH</span>
               </a>
-              <a class="cp-r2-journey-step" href="./page6.html?v=20260828-p6-r6-1" aria-label="Go to step 06: What's Calling" data-step="6">
+              <a class="cp-r2-journey-step is-complete" href="./page6.html?v=20260828-p6-r6-1" aria-label="Go to step 06: What's Calling" data-step="6">
                 <span class="cp-r2-journey-dot" aria-hidden="true"><span class="cp-r2-journey-num">6</span></span>
                 <span class="cp-r2-journey-step-label">06 · WHAT'S CALLING</span>
               </a>
-              <a class="cp-r2-journey-step" href="./page7.html?v=20260830-p7-2" aria-label="Go to step 07: Your Knowledge" data-step="7">
+              <a class="cp-r2-journey-step is-complete" href="./page7.html?v=20260830-p7-2" aria-label="Go to step 07: Your Knowledge" data-step="7">
                 <span class="cp-r2-journey-dot" aria-hidden="true"><span class="cp-r2-journey-num">7</span></span>
                 <span class="cp-r2-journey-step-label">07 · YOUR KNOWLEDGE</span>
               </a>
-              <a class="cp-r2-journey-step" href="./page8.html?v=20260830-p8-2" aria-label="Go to step 08: What Should Continue" data-step="8">
+                            <a class="cp-r2-journey-step is-complete" href="./page8.html?v=20260830-p8-2" aria-label="Go to step 08: What Should Continue" data-step="8">
                 <span class="cp-r2-journey-dot" aria-hidden="true"><span class="cp-r2-journey-num">8</span></span>
                 <span class="cp-r2-journey-step-label">08 · WHAT SHOULD CONTINUE</span>
               </a>
-                                        <a class="cp-r2-journey-step" href="./page9.html?v=20260830-p9-1" aria-label="Go to step 09: The Journey Is Yours" data-step="9">
+                            <a class="cp-r2-journey-step is-complete" href="./page9.html?v=20260830-p9-1" aria-label="Go to step 09: The Journey Is Yours" data-step="9">
                 <span class="cp-r2-journey-dot" aria-hidden="true"><span class="cp-r2-journey-num">9</span></span>
                 <span class="cp-r2-journey-step-label">09 · THE JOURNEY IS YOURS</span>
               </a>
-                            <a class="cp-r2-journey-step" href="./page10.html?v=20260830-p10-hits-noborder-1" aria-label="Go to step 10: Your Cognition System" data-step="10">
+              <a class="cp-r2-journey-step is-active" href="./page10.html?v=20260830-p10-next-poss1-1" aria-label="Go to step 10: Your Cognition System" aria-current="step" data-step="10">
                 <span class="cp-r2-journey-dot" aria-hidden="true"><span class="cp-r2-journey-num">10</span></span>
                 <span class="cp-r2-journey-step-label">10 · YOUR COGNITION SYSTEM</span>
               </a>
@@ -521,33 +731,33 @@
             </div>
           </div>
           <span class="cp-r2-footer-vbar" aria-hidden="true"></span>
-          <button id="cpR3PlayButton" type="button" class="cp-r2-transport-control cp-r2-listen" aria-label="Listen to Why it matters narration">
+          <button id="cpR10PlayButton" type="button" class="cp-r2-transport-control cp-r2-listen" aria-label="Listen to Why it matters narration">
 <span class="cp-start-journey-cue" role="status">Select LISTEN to continue your journey.</span>
 
             <span class="cp-r2-transport-icon cp-r2-listen-icon" aria-hidden="true">▶</span>
             <span class="cp-r2-transport-label">LISTEN</span>
           </button>
 
-          <div class="cp-r2-audio-scrub" id="cpR3AudioScrub" data-audio="cpR3NarrationAudio">
+          <div class="cp-r2-audio-scrub" id="cpR10AudioScrub" data-audio="cpR10NarrationAudio">
             <div class="cp-r2-audio-scrub-title" aria-hidden="true">U&nbsp;&nbsp;N&nbsp;&nbsp;D&nbsp;&nbsp;E&nbsp;&nbsp;R&nbsp;&nbsp;S&nbsp;&nbsp;T&nbsp;&nbsp;A&nbsp;&nbsp;N&nbsp;&nbsp;D&nbsp;&nbsp;I&nbsp;&nbsp;N&nbsp;&nbsp;G</div>
-            <canvas class="cp-r2-audio-scrub-wave" id="cpR3AudioScrubWave" width="280" height="40" aria-hidden="true"></canvas>
+            <canvas class="cp-r2-audio-scrub-wave" id="cpR10AudioScrubWave" width="280" height="40" aria-hidden="true"></canvas>
             <div class="cp-r2-audio-scrub-row">
-              <input class="cp-r2-audio-scrub-range" id="cpR3AudioScrubRange" type="range" min="0" max="1000" value="0" step="1" aria-label="Narration position" />
-              <span class="cp-r2-audio-scrub-time" id="cpR3AudioScrubTime">0:00 / 0:20</span>
+              <input class="cp-r2-audio-scrub-range" id="cpR10AudioScrubRange" type="range" min="0" max="1000" value="0" step="1" aria-label="Narration position" />
+              <span class="cp-r2-audio-scrub-time" id="cpR10AudioScrubTime">0:00 / 0:20</span>
             </div>
           </div>
         </div>
 
         <div class="cp-r2-footer-transport" role="group" aria-label="Page navigation">
-          <a class="cp-r2-transport-control cp-r2-prev" href="./page2.html" aria-label="Previous page">
+                              <a class="cp-r2-transport-control cp-r2-prev" href="./page9.html?v=20260830-p9-1" aria-label="Previous page — THE JOURNEY IS YOURS">
             <span class="cp-r2-transport-icon" aria-hidden="true">←</span>
             <span class="cp-r2-transport-label">PREVIOUS</span>
-            <span class="cp-r2-transport-sublabel">CONTINUOUS REASONING</span>
+            <span class="cp-r2-transport-sublabel">THE JOURNEY IS YOURS</span>
           </a>
-          <a class="cp-r2-transport-control cp-r2-next" href="./page4.html" aria-label="Next page — LIVING LIBRARY">
+          <a class="cp-r2-transport-control cp-r2-next" href="./page11.html?v=20260826-p11-r6-1" aria-label="Next page — Possibility 1 Partner">
             <span class="cp-r2-transport-icon" aria-hidden="true">→</span>
             <span class="cp-r2-transport-label">NEXT</span>
-            <span class="cp-r2-transport-sublabel">LIVING LIBRARY</span>
+            <span class="cp-r2-transport-sublabel">YOUR PARTNER</span>
           </a>
           </div>
 
@@ -572,8 +782,8 @@
         </button>
 
         <!-- Keep wave node for existing narration JS (off-layout via CSS) -->
-        <div class="cp-r1-why-wave" id="cpR3WhyWave" hidden aria-hidden="true">
-          <canvas id="cpR3WhyWaveCanvas" class="cp-r1-why-wave-canvas"></canvas>
+        <div class="cp-r1-why-wave" id="cpR10WhyWave" hidden aria-hidden="true">
+          <canvas id="cpR10WhyWaveCanvas" class="cp-r1-why-wave-canvas"></canvas>
         </div>
       </section>
 
@@ -592,23 +802,36 @@
         </a>
       </div>
 
-      <button id="cpR3PauseButton" type="button" hidden aria-hidden="true" tabindex="-1"></button>
-      <button id="cpR3RestartButton" type="button" hidden aria-hidden="true" tabindex="-1"></button>
-<audio playsinline webkit-playsinline id="cpR3NarrationAudio" preload="auto" src="./assets/audio/CognitionPartner_page3r1.mp3">
+      <button id="cpR10PauseButton" type="button" hidden aria-hidden="true" tabindex="-1"></button>
+      <button id="cpR10RestartButton" type="button" hidden aria-hidden="true" tabindex="-1"></button>
+<audio playsinline webkit-playsinline id="cpR10NarrationAudio" preload="auto" src="./assets/audio/CognitionPartner_page10r1.mp3?v=20260831-tim-qa-audio-pad-1">
         Your browser does not support audio playback.
       </audio>
+      <section id="cpR10NarrationScript" hidden aria-hidden="true">
+        <p>A Cognition Partner doesn&#x27;t have to take the same form for everyone.</p>
+        <p>It can begin as a private relationship, extend your knowledge through a trusted Host, or grow into a Cognition Team working across an organization.</p>
+        <p>Each begins with the same foundation: a Partner, a Living Library, and understanding that grows through experience.</p>
+        <p>Start where you are. The system can grow with you.</p>
+      </section>
     </section>
   </main>
   <script src="assets/js/founder_share_panel.js?v=20261019-hotspot-30" onerror="this.onerror=null;this.src='https://unityenergy.com/UnityEnergy/founder_share_panel.js?v=20261019-hotspot-30';"></script>
   <script>
     (() => {
-      const audioEl = document.getElementById('cpR3NarrationAudio');
-      const playBtn = document.getElementById('cpR3PlayButton');
-      const pauseBtn = document.getElementById('cpR3PauseButton');
-      const restartBtn = document.getElementById('cpR3RestartButton');
-      const waveEl = document.getElementById('cpR3WhyWave');
-      const waveCanvas = document.getElementById('cpR3WhyWaveCanvas');
+      const audioEl = document.getElementById('cpR10NarrationAudio');
+      const playBtn = document.getElementById('cpR10PlayButton');
+      const pauseBtn = document.getElementById('cpR10PauseButton');
+      const restartBtn = document.getElementById('cpR10RestartButton');
+      const waveEl = document.getElementById('cpR10WhyWave');
+      const waveCanvas = document.getElementById('cpR10WhyWaveCanvas');
+      const narrationScriptEl = document.getElementById('cpR10NarrationScript');
       if (!audioEl || !playBtn || !pauseBtn || !restartBtn || !waveEl) return;
+      const narrationText = narrationScriptEl
+        ? Array.from(narrationScriptEl.querySelectorAll('p')).map((p) => p.textContent.trim()).filter(Boolean).join(' ')
+        : '';
+      const hasSpeechSynthesis = typeof window !== 'undefined' && 'speechSynthesis' in window;
+      let speechUtterance = null;
+      let speechManuallyPaused = false;
       const WAVE_STYLE = {
         sensitivity: 3.9,
         smoothing: 0.74,
@@ -756,14 +979,61 @@
         if (!canvasCtx || waveRafId) return;
         waveRafId = requestAnimationFrame(drawWaveBars);
       };
+      const stopSpeechNarration = () => {
+        if (!hasSpeechSynthesis) return;
+        window.speechSynthesis.cancel();
+        speechUtterance = null;
+        speechManuallyPaused = false;
+      };
+      const pauseSpeechNarration = () => {
+        if (!hasSpeechSynthesis) return;
+        if (window.speechSynthesis.speaking && !window.speechSynthesis.paused) {
+          window.speechSynthesis.pause();
+          speechManuallyPaused = true;
+          setWaveState('paused');
+        }
+      };
+      const playSpeechNarration = ({ restart = false } = {}) => {
+        if (!hasSpeechSynthesis || !narrationText) return false;
+        if (restart) {
+          stopSpeechNarration();
+        } else if (window.speechSynthesis.speaking && window.speechSynthesis.paused) {
+          speechManuallyPaused = false;
+          window.speechSynthesis.resume();
+          setWaveState('playing');
+          return true;
+        } else if (window.speechSynthesis.speaking) {
+          return true;
+        }
+        speechUtterance = new SpeechSynthesisUtterance(narrationText);
+        speechUtterance.rate = 0.95;
+        speechUtterance.pitch = 1;
+        speechUtterance.onstart = () => setWaveState('playing');
+        speechUtterance.onend = () => {
+          speechUtterance = null;
+          speechManuallyPaused = false;
+          setWaveState('paused');
+        };
+        speechUtterance.onerror = () => {
+          speechUtterance = null;
+          speechManuallyPaused = false;
+          setWaveState('paused');
+        };
+        window.speechSynthesis.speak(speechUtterance);
+        return true;
+      };
       const playNarration = ({ restart = false } = {}) => {
         if (restart) {
           try { audioEl.currentTime = 0; } catch (_) {}
         }
+        if (!audioEl.getAttribute('src')) {
+          if (!playSpeechNarration({ restart })) setWaveState('paused');
+          return;
+        }
         const playPromise = audioEl.play();
         if (playPromise && typeof playPromise.catch === 'function') {
           playPromise.catch(() => {
-            setWaveState('paused');
+            if (!playSpeechNarration({ restart })) setWaveState('paused');
           });
         }
       };
@@ -773,6 +1043,7 @@
       });
       pauseBtn.addEventListener('click', () => {
         audioEl.pause();
+        pauseSpeechNarration();
       });
       restartBtn.addEventListener('click', async () => {
         await ensureAudioAnalyser();
@@ -792,8 +1063,13 @@
         try { audioEl.currentTime = 0; } catch (_) {}
         setWaveState('paused');
       });
+      // Missing/failed MP3 must NOT auto-speak. Listen click owns start only.
       audioEl.addEventListener('error', () => {
+        console.warn('[CP narration] audio source failed — waiting for Listen (no autoplay speech)');
         setWaveState('paused');
+      });
+      window.addEventListener('beforeunload', () => {
+        stopSpeechNarration();
       });
       setWaveState('paused');
       startWaveLoop();
@@ -802,12 +1078,12 @@
 
       // Rev2 audio scrubber (waveform + seek + time) — animated like page1
       (() => {
-        const scrub = document.getElementById('cpR3AudioScrub');
-        const canvas = document.getElementById('cpR3AudioScrubWave');
-        const range = document.getElementById('cpR3AudioScrubRange');
-        const timeEl = document.getElementById('cpR3AudioScrubTime');
-        const audioEl = document.getElementById('cpR3NarrationAudio');
-        const playBtn = document.getElementById('cpR3PlayButton');
+        const scrub = document.getElementById('cpR10AudioScrub');
+        const canvas = document.getElementById('cpR10AudioScrubWave');
+        const range = document.getElementById('cpR10AudioScrubRange');
+        const timeEl = document.getElementById('cpR10AudioScrubTime');
+        const audioEl = document.getElementById('cpR10NarrationAudio');
+        const playBtn = document.getElementById('cpR10PlayButton');
         if (!scrub || !canvas || !range || !timeEl || !audioEl) return;
 
         const ctx = canvas.getContext('2d');
@@ -1010,6 +1286,6 @@
   
   <script src="./assets/cognition/curl/curl_host_controller.js?v=20261012-curl-openai-form-1"></script>
 
+<script src="./assets/cognition/cp_viewport_fit.js?v=20261011-bg-crop-sides-2"></script>
 </body>
 </html>
-

@@ -1,31 +1,19 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <!-- CP_NO_FLASH: hide launchers before paint -->
-  <style id="cp-no-flash-launchers">
-    .clerk-floating-launcher, #clerkFloatingLauncher, [class*="floating-launcher"],
-    .curl-floating-launcher, #curlFloatingLauncher { display: none !important; opacity: 0 !important; visibility: hidden !important; }
-    .cp-r2-footer-transport::before { content: none !important; display: none !important; }
-  </style>
-
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Cognition Partner Experience — Page9 | Cognition Partner</title>
+  <title>Cognition Partner Experience — Page8 | Cognition Partner</title>
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Cognition Partner — The Journey Is Yours">
-  <meta property="og:description" content="Cognition Partner — The Journey Is Yours">
+  <meta property="og:title" content="Cognition Partner — What Should Continue">
+  <meta property="og:description" content="Cognition Partner — What Should Continue">
   <meta property="og:url" content="https://cognitionpartner.ai/">
   <meta property="og:site_name" content="Cognition Partner">
-  <meta property="og:image" content="https://cognitionpartner.ai/cp-thk-icon-512.png?cp_og=20260902-og-logo-summary-1">
-  <meta property="og:image:alt" content="Cognition Partner">
-  <meta property="og:image:type" content="image/png">
-  <meta property="og:image:width" content="512">
-  <meta property="og:image:height" content="512">
-  <meta name="twitter:card" content="summary">
+
+<meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="The Future of Human Thinking">
   <meta name="twitter:description" content="The Future of Human Thinking">
-  <meta name="twitter:image" content="https://cognitionpartner.ai/cp-thk-icon-512.png?cp_og=20260902-og-logo-summary-1">
-  <link rel="shortcut icon" href="cp-thk-favicon.ico?cp_icon=20260722a">
+<link rel="shortcut icon" href="cp-thk-favicon.ico?cp_icon=20260722a">
   <link rel="icon" type="image/x-icon" href="cp-thk-favicon.ico?cp_icon=20260722a">
   <link rel="icon" type="image/png" sizes="192x192" href="cp-thk-icon-192.png?cp_icon=20260722a">
   <link rel="icon" type="image/png" sizes="512x512" href="cp-thk-icon-512.png?cp_icon=20260722a">
@@ -34,9 +22,7 @@
   <meta name="theme-color" content="#2f5e4f">
   
 
-  <link rel="stylesheet" href="./styles.css?v=20261026-size-match-p3-3">
-
-
+  <link rel="stylesheet" href="./styles.css?v=20261026-layout-listen-cue-1">
 
 <!-- CP_R2_JOURNEY_10_LIVE: final authority after styles.css -->
 <style id="cp-journey-10-live">
@@ -179,10 +165,73 @@
   /* /CP_JOURNEY_ACTIVE_UP_HOVER_LIVE */
 </style>
 
-
-
 <!-- CP_PAGE_VISIBLE_GUARD: keep canvas visible; allow Curl modal when active -->
-  
+  <style id="cp-page-visible-guard">
+    html, body {
+      display: block !important;
+      visibility: visible !important;
+      opacity: 1 !important;
+      background: #0f1115 !important;
+      overflow: hidden !important;
+      pointer-events: auto !important;
+    }
+    body > * { visibility: visible !important; }
+    .site-wrap, .page-card, .cp-r1-card, .page-image, .cp-r1-image, main {
+      display: block !important;
+      visibility: visible !important;
+      opacity: 1 !important;
+      pointer-events: auto !important;
+    }
+    .site-wrap { display: grid !important; height: 100dvh !important; }
+    .page-card, .cp-r1-card { height: 100% !important; min-height: 60vh !important; }
+    .page-image, .cp-r1-image { width: 100% !important; height: 100% !important; object-fit: contain !important; display: block !important; }
+    /* Keep overlays hidden ONLY while Curl is idle. When host is active, allow modal. */
+    body:not(.curl-host-active) #clerkVoiceModal,
+    body:not(.curl-host-active) .clerk-voice-modal,
+    body:not(.curl-host-active) #clerkVoiceBackdrop,
+    body:not(.curl-host-active) .clerk-voice-backdrop,
+    body:not(.curl-host-active) #clerkFloatingLauncher,
+    body:not(.curl-host-active) .clerk-floating-launcher,
+    body:not(.curl-host-active) [class*="floating-launcher"] {
+      display: none !important;
+      pointer-events: none !important;
+      opacity: 0 !important;
+      visibility: hidden !important;
+      z-index: -1 !important;
+    }
+    body.curl-host-active #clerkVoiceModal,
+    body.curl-host-active .clerk-voice-modal {
+      display: block !important;
+      pointer-events: auto !important;
+      opacity: 1 !important;
+      visibility: visible !important;
+      z-index: 12000 !important;
+    }
+    /* 20260831 static/8700: internal backdrop is decorative — never pointer trap */
+    body.curl-host-active #clerkVoiceBackdrop,
+    body.curl-host-active .clerk-voice-backdrop {
+      display: block !important;
+      pointer-events: none !important;
+      opacity: 1 !important;
+      visibility: visible !important;
+      z-index: 0 !important;
+    }
+    body.curl-host-active #clerkVoiceStartBtn,
+    body.curl-host-active .clerk-voice-start-btn,
+    body.curl-host-active #clerkVoiceCloseBtn,
+    body.curl-host-active .clerk-voice-close,
+    body.curl-host-active #clerkVoiceFrame {
+      pointer-events: auto !important;
+      z-index: 30 !important;
+      position: relative !important;
+    }
+    /* Curl host always clickable on journey pages */
+    body[class*="cp-page"] #cpPurposeHostButton.cp-r2-purpose-host,
+    body[class*="cp-page"] .cp-r2-media-card--cream > .cp-r2-purpose-host {
+      pointer-events: auto !important;
+      cursor: pointer !important;
+    }
+  </style>
 
 <!-- CP_CURL_TEXT_LIVE: edit these vars; this tag loads AFTER styles.css -->
   <style id="cp-curl-text-live">
@@ -279,7 +328,7 @@
 /* Edit these dials — master CSS at end of styles.css reads them */
 :root {
   --cp-curl-orb-x: -50px;
-  --cp-curl-orb-y: -2px;
+  --cp-curl-orb-y: -7px;
   --cp-curl-orb-size-px: 156px;
   --cp-curl-plate-px: 162px;
   --cp-curl-plate-y: 0px;
@@ -293,13 +342,12 @@
 }
 </style>
 
-
 <style id="cp-curl-plate-px-lock">
 /* Same dials mirrored for quick head edits (must match cp-curl-orb-live) */
 :root {
   --cp-curl-plate-px: 162px;
   --cp-curl-orb-size-px: 156px;
-  --cp-curl-orb-y: -2px;
+  --cp-curl-orb-y: -7px;
   --cp-curl-contrast: 0.78;
 }
 </style>
@@ -364,18 +412,18 @@
   }
 </style>
 <!-- CP-SEO-FOUNDATION-START -->
-    <meta name="description" content="Cognition Partner Experience — Page9 — part of Cognition Partner, human-machine partnership for the future of human thinking.">
+    <meta name="description" content="Cognition Partner Experience — Page8 — part of Cognition Partner, human-machine partnership for the future of human thinking.">
     <meta name="robots" content="index,follow,max-image-preview:large">
-    <link rel="canonical" href="https://cognitionpartner.ai/page9.html">
+    <link rel="canonical" href="https://cognitionpartner.ai/page8.html">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Cognition Partner">
-    <meta property="og:title" content="Cognition Partner Experience — Page9 | Cognition Partner">
-    <meta property="og:description" content="Cognition Partner Experience — Page9 — part of Cognition Partner, human-machine partnership for the future of human thinking.">
-    <meta property="og:url" content="https://cognitionpartner.ai/page9.html">
+    <meta property="og:title" content="Cognition Partner Experience — Page8 | Cognition Partner">
+    <meta property="og:description" content="Cognition Partner Experience — Page8 — part of Cognition Partner, human-machine partnership for the future of human thinking.">
+    <meta property="og:url" content="https://cognitionpartner.ai/page8.html">
     <meta property="og:image" content="https://cognitionpartner.ai/apple-touch-icon.png">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Cognition Partner Experience — Page9 | Cognition Partner">
-    <meta name="twitter:description" content="Cognition Partner Experience — Page9 — part of Cognition Partner, human-machine partnership for the future of human thinking.">
+    <meta name="twitter:title" content="Cognition Partner Experience — Page8 | Cognition Partner">
+    <meta name="twitter:description" content="Cognition Partner Experience — Page8 — part of Cognition Partner, human-machine partnership for the future of human thinking.">
     <!-- CP-SEO-FOUNDATION-END -->
 <style id="cp-page-visible-guard">
     html, body {
@@ -388,14 +436,32 @@
     }
     body > * { visibility: visible !important; }
     .site-wrap, .page-card, .cp-r1-card, .page-image, .cp-r1-image, main {
-      display: block !important;
       visibility: visible !important;
       opacity: 1 !important;
       pointer-events: auto !important;
     }
-    .site-wrap { display: grid !important; height: 100dvh !important; }
-    .page-card, .cp-r1-card { height: 100% !important; min-height: 60vh !important; }
-    .page-image, .cp-r1-image { width: 100% !important; height: 100% !important; object-fit: contain !important; display: block !important; }
+    .site-wrap {
+      display: flex !important;
+      height: 100dvh !important;
+      width: 100% !important;
+      max-width: none !important;
+      align-items: center !important;
+      justify-content: center !important;
+      padding: 0 !important;
+    }
+    .page-card, .cp-r1-card {
+      display: flex !important;
+      min-height: 0 !important;
+      /* width/height/transform owned by cp_viewport_fit.js (1512×982 stage) */
+      margin: 0 !important;
+    }
+    .page-image, .cp-r1-image {
+      width: 100% !important;
+      height: 100% !important;
+      object-fit: fill !important;
+      object-position: center center !important;
+      display: block !important;
+    }
     /* Keep overlays hidden ONLY while Curl is idle. When host is active, allow modal. */
     body:not(.curl-host-active) #clerkVoiceModal,
     body:not(.curl-host-active) .clerk-voice-modal,
@@ -444,11 +510,11 @@
     }
   </style>
 </head>
-<body class="home-page cp-page9">
+<body class="home-page cp-page8">
   <main class="site-wrap cp-r1-wrap">
     <section class="page-card cp-r1-card">
-      <img class="page-image cp-r1-image" src="./assets/CognitionPartner_p9.png?cp_bg=20260830-p9-1" alt="Cognition Partner page 9 — Now the Journey Is Yours." />
-      <!-- Page 9 journey: Now the Journey Is Yours. Chrome cloned from page8 master. -->
+      <img class="page-image cp-r1-image" src="./assets/CognitionPartner_p8.png?cp_bg=20260830-p8-2" alt="Cognition Partner page 8 — What Should Continue?" />
+      <!-- Page 8 journey: What Should Continue? Chrome cloned from page7 master. Speak-with-Clerk legacy saved under assets/usecases-saved/. -->
       <div class="cp-r1-top-card cp-r2-top-card" aria-label="Cognition Partner top navigation">
         <a class="cp-r1-brand-lockup cp-r1-brand-lockup--top cp-r2-brand-lockup" href="./index.html" aria-label="Cognition Partner home">
           <img class="cp-r1-brand-lockup-logo" src="./CP_fatLOGOclear_60716.png?v=20260817-header-logo-dark" alt="" aria-hidden="true" />
@@ -460,7 +526,7 @@
         <div class="cp-r2-top-main">
           <nav class="cp-r2-journey" aria-label="The Journey">
             <div class="cp-r2-journey-heading">THE JOURNEY</div>
-                                                <div class="cp-r2-journey-track" data-active="9">
+                                                <div class="cp-r2-journey-track" data-active="8">
               <span class="cp-r2-journey-line" aria-hidden="true"></span>
               <span class="cp-r2-journey-line-progress" aria-hidden="true"></span>
               <a class="cp-r2-journey-step is-complete" href="./index.html?v=20260817-journey-numbered-r2" aria-label="Go to step 01: YOUR PARTNER" data-step="1">
@@ -491,11 +557,11 @@
                 <span class="cp-r2-journey-dot" aria-hidden="true"><span class="cp-r2-journey-num">7</span></span>
                 <span class="cp-r2-journey-step-label">07 · YOUR KNOWLEDGE</span>
               </a>
-                            <a class="cp-r2-journey-step is-complete" href="./page8.html?v=20260830-p8-2" aria-label="Go to step 08: What Should Continue" data-step="8">
+              <a class="cp-r2-journey-step is-active" href="./page8.html?v=20260830-p8-2" aria-label="Go to step 08: What Should Continue" aria-current="step" data-step="8">
                 <span class="cp-r2-journey-dot" aria-hidden="true"><span class="cp-r2-journey-num">8</span></span>
                 <span class="cp-r2-journey-step-label">08 · WHAT SHOULD CONTINUE</span>
               </a>
-              <a class="cp-r2-journey-step is-active" href="./page9.html?v=20260830-p9-1" aria-label="Go to step 09: The Journey Is Yours" aria-current="step" data-step="9">
+                                        <a class="cp-r2-journey-step" href="./page9.html?v=20260830-p9-1" aria-label="Go to step 09: The Journey Is Yours" data-step="9">
                 <span class="cp-r2-journey-dot" aria-hidden="true"><span class="cp-r2-journey-num">9</span></span>
                 <span class="cp-r2-journey-step-label">09 · THE JOURNEY IS YOURS</span>
               </a>
@@ -540,48 +606,48 @@
             </div>
           </div>
           <span class="cp-r2-footer-vbar" aria-hidden="true"></span>
-          <button id="cpR9PlayButton" type="button" class="cp-r2-transport-control cp-r2-listen" aria-label="Listen to Why it matters narration. Select LISTEN to continue your journey.">
+          <button id="cpR8PlayButton" type="button" class="cp-r2-transport-control cp-r2-listen" aria-label="Listen to Why it matters narration">
+<span class="cp-start-journey-cue" role="status">Select LISTEN to continue your journey.</span>
+
             <span class="cp-r2-transport-icon cp-r2-listen-icon" aria-hidden="true">▶</span>
             <span class="cp-r2-transport-label">LISTEN</span>
-            <span class="cp-start-journey-cue" role="status">Select LISTEN to continue your journey.</span>
-          
           </button>
 
-          <div class="cp-r2-audio-scrub" id="cpR9AudioScrub" data-audio="cpR9NarrationAudio">
+          <div class="cp-r2-audio-scrub" id="cpR8AudioScrub" data-audio="cpR8NarrationAudio">
             <div class="cp-r2-audio-scrub-title" aria-hidden="true">U&nbsp;&nbsp;N&nbsp;&nbsp;D&nbsp;&nbsp;E&nbsp;&nbsp;R&nbsp;&nbsp;S&nbsp;&nbsp;T&nbsp;&nbsp;A&nbsp;&nbsp;N&nbsp;&nbsp;D&nbsp;&nbsp;I&nbsp;&nbsp;N&nbsp;&nbsp;G</div>
-            <canvas class="cp-r2-audio-scrub-wave" id="cpR9AudioScrubWave" width="280" height="40" aria-hidden="true"></canvas>
+            <canvas class="cp-r2-audio-scrub-wave" id="cpR8AudioScrubWave" width="280" height="40" aria-hidden="true"></canvas>
             <div class="cp-r2-audio-scrub-row">
-              <input class="cp-r2-audio-scrub-range" id="cpR9AudioScrubRange" type="range" min="0" max="1000" value="0" step="1" aria-label="Narration position" />
-              <span class="cp-r2-audio-scrub-time" id="cpR9AudioScrubTime">0:00 / 0:20</span>
+              <input class="cp-r2-audio-scrub-range" id="cpR8AudioScrubRange" type="range" min="0" max="1000" value="0" step="1" aria-label="Narration position" />
+              <span class="cp-r2-audio-scrub-time" id="cpR8AudioScrubTime">0:00 / 0:20</span>
             </div>
           </div>
         </div>
 
         <div class="cp-r2-footer-transport" role="group" aria-label="Page navigation">
-                    <a class="cp-r2-transport-control cp-r2-prev" href="./page8.html?v=20260830-p8-2" aria-label="Previous page — WHAT SHOULD CONTINUE">
+          <a class="cp-r2-transport-control cp-r2-prev" href="./page7.html?v=20260830-p7-2" aria-label="Previous page — YOUR KNOWLEDGE">
             <span class="cp-r2-transport-icon" aria-hidden="true">←</span>
             <span class="cp-r2-transport-label">PREVIOUS</span>
-            <span class="cp-r2-transport-sublabel">WHAT SHOULD CONTINUE</span>
+            <span class="cp-r2-transport-sublabel">YOUR KNOWLEDGE</span>
           </a>
-                    <a class="cp-r2-transport-control cp-r2-next" href="./page10.html?v=20260830-p10-hits-noborder-1" aria-label="Next page — YOUR COGNITION SYSTEM">
+                    <a class="cp-r2-transport-control cp-r2-next" href="./page9.html?v=20260830-p9-1" aria-label="Next page — THE JOURNEY IS YOURS">
             <span class="cp-r2-transport-icon" aria-hidden="true">→</span>
             <span class="cp-r2-transport-label">NEXT</span>
-            <span class="cp-r2-transport-sublabel">YOUR COGNITION SYSTEM</span>
+            <span class="cp-r2-transport-sublabel">THE JOURNEY IS YOURS</span>
           </a>
           </div>
 
         <button id="cpPurposeHostButton" type="button" class="cp-r2-purpose-host is-idle is-breathing" aria-label="Speak with Curl Maxwell, your Cognition Host" aria-pressed="false" data-purpose-state="idle">
           <span class="cp-r2-purpose-orb-wrap" aria-hidden="true">
             <span class="cp-r2-purpose-orb-plate" aria-hidden="true"></span>
-            <img class="cp-r2-purpose-orb" src="./assets/curl/curl_orb_live_20260820-172503_1d0b8b7e31.png" alt="" />
-          <span class="cp-r2-purpose-ring cp-r2-purpose-ring--1"></span>
+            <span class="cp-r2-purpose-ring cp-r2-purpose-ring--1"></span>
             <span class="cp-r2-purpose-ring cp-r2-purpose-ring--2"></span>
             <span class="cp-r2-purpose-ring cp-r2-purpose-ring--3"></span>
             <span class="cp-r2-purpose-ring cp-r2-purpose-ring--4"></span>
             <span class="cp-r2-purpose-ring cp-r2-purpose-ring--5"></span>
             <span class="cp-r2-purpose-ring cp-r2-purpose-ring--6"></span>
             <span class="cp-r2-purpose-glitter"></span>
-            </span>
+            <img class="cp-r2-purpose-orb" src="./assets/curl/curl_orb_live_20260820-172503_1d0b8b7e31.png" alt="" />
+          </span>
           <span class="cp-r2-purpose-copy">
             <span class="cp-r2-purpose-kicker">UNDERSTAND WITH</span>
             <span class="cp-r2-purpose-name"><span class="cp-r2-purpose-name-brand">CURL.</span></span>
@@ -591,8 +657,8 @@
         </button>
 
         <!-- Keep wave node for existing narration JS (off-layout via CSS) -->
-        <div class="cp-r1-why-wave" id="cpR9WhyWave" hidden aria-hidden="true">
-          <canvas id="cpR9WhyWaveCanvas" class="cp-r1-why-wave-canvas"></canvas>
+        <div class="cp-r1-why-wave" id="cpR8WhyWave" hidden aria-hidden="true">
+          <canvas id="cpR8WhyWaveCanvas" class="cp-r1-why-wave-canvas"></canvas>
         </div>
       </section>
 
@@ -611,28 +677,29 @@
         </a>
       </div>
 
-      <button id="cpR9PauseButton" type="button" hidden aria-hidden="true" tabindex="-1"></button>
-      <button id="cpR9RestartButton" type="button" hidden aria-hidden="true" tabindex="-1"></button>
-<audio playsinline webkit-playsinline id="cpR9NarrationAudio" preload="auto" src="./assets/audio/CognitionPartner_page9r1.mp3?v=20260831-tim-qa-audio-pad-1">
+      <button id="cpR8PauseButton" type="button" hidden aria-hidden="true" tabindex="-1"></button>
+      <button id="cpR8RestartButton" type="button" hidden aria-hidden="true" tabindex="-1"></button>
+<audio playsinline webkit-playsinline id="cpR8NarrationAudio" preload="auto" src="./assets/audio/CognitionPartner_page8r1.mp3?v=20260831-tim-qa-audio-pad-1">
         Your browser does not support audio playback.
       </audio>
-      <section id="cpR9NarrationScript" hidden aria-hidden="true">
-        <p>Everything you have seen began the same way—with one human willing to explore a question.</p>
-        <p>Your Partner doesn&#x27;t choose the destination. You do. It carries forward what you&#x27;ve learned, helps you see what you may have missed, and stays beside you as the next question appears.</p>
-        <p>Where the journey goes from here is yours.</p>
+      <section id="cpR8NarrationScript" hidden aria-hidden="true">
+        <p>What should continue?</p>
+        <p>A lifetime of understanding does not have to disappear.</p>
+        <p>Your experiences, your lessons, your discoveries, and your story can be preserved in your Living Library—ready for the people you care about, now and for generations ahead.</p>
+        <p>Knowledge becomes a gift. Wisdom becomes a legacy.</p>
       </section>
     </section>
   </main>
   <script src="assets/js/founder_share_panel.js?v=20261019-hotspot-30" onerror="this.onerror=null;this.src='https://unityenergy.com/UnityEnergy/founder_share_panel.js?v=20261019-hotspot-30';"></script>
   <script>
     (() => {
-      const audioEl = document.getElementById('cpR9NarrationAudio');
-      const playBtn = document.getElementById('cpR9PlayButton');
-      const pauseBtn = document.getElementById('cpR9PauseButton');
-      const restartBtn = document.getElementById('cpR9RestartButton');
-      const waveEl = document.getElementById('cpR9WhyWave');
-      const waveCanvas = document.getElementById('cpR9WhyWaveCanvas');
-      const narrationScriptEl = document.getElementById('cpR9NarrationScript');
+      const audioEl = document.getElementById('cpR8NarrationAudio');
+      const playBtn = document.getElementById('cpR8PlayButton');
+      const pauseBtn = document.getElementById('cpR8PauseButton');
+      const restartBtn = document.getElementById('cpR8RestartButton');
+      const waveEl = document.getElementById('cpR8WhyWave');
+      const waveCanvas = document.getElementById('cpR8WhyWaveCanvas');
+      const narrationScriptEl = document.getElementById('cpR8NarrationScript');
       if (!audioEl || !playBtn || !pauseBtn || !restartBtn || !waveEl) return;
       const narrationText = narrationScriptEl
         ? Array.from(narrationScriptEl.querySelectorAll('p')).map((p) => p.textContent.trim()).filter(Boolean).join(' ')
@@ -886,12 +953,12 @@
 
       // Rev2 audio scrubber (waveform + seek + time) — animated like page1
       (() => {
-        const scrub = document.getElementById('cpR9AudioScrub');
-        const canvas = document.getElementById('cpR9AudioScrubWave');
-        const range = document.getElementById('cpR9AudioScrubRange');
-        const timeEl = document.getElementById('cpR9AudioScrubTime');
-        const audioEl = document.getElementById('cpR9NarrationAudio');
-        const playBtn = document.getElementById('cpR9PlayButton');
+        const scrub = document.getElementById('cpR8AudioScrub');
+        const canvas = document.getElementById('cpR8AudioScrubWave');
+        const range = document.getElementById('cpR8AudioScrubRange');
+        const timeEl = document.getElementById('cpR8AudioScrubTime');
+        const audioEl = document.getElementById('cpR8NarrationAudio');
+        const playBtn = document.getElementById('cpR8PlayButton');
         if (!scrub || !canvas || !range || !timeEl || !audioEl) return;
 
         const ctx = canvas.getContext('2d');
@@ -1019,92 +1086,81 @@
 
 </script>
 
-  <!-- Curl Maxwell voice stack (GPT Live only — no Hume auth) -->
-  <script>
-  (function () {
-    window.MAXWELLIAN_HUME_RUNTIME_AUTH_ENDPOINT = '';
-    window.MAXWELLIAN_RUNTIME_AUTH_ENDPOINT = '';
-    window.MAXWELLIAN_ACTIVE_RUNTIME_AUTH_ENDPOINT = '';
-    window.MAXWELLIAN_FORCE_RUNTIME_AUTH_BOOTSTRAP = false;
-    window.__CURL_FORCE_NO_FLOAT__ = true;
-    window.__CURL_LOCAL_EMBED__ = "./assets/cognition/curl/openai_renderer/index.html?v=20261012-no-hume-curl-clerk-i1";
-    window.MAXWELLIAN_HUME = window.MAXWELLIAN_HUME || {};
-    var c = window.MAXWELLIAN_HUME;
-    c.voice_engine = 'openai';
-    c.openai_voice = 'marin';
-    c.voice_id = 'marin';
-    c.openai_realtime_model = 'gpt-live-1';
-    c.openai_live_api = true;
-    c.openai_session_endpoint = '/api/openai/realtime/session';
-    c.openai_live_session_endpoint = '/api/openai/live/session';
-    c.embed_url = window.__CURL_LOCAL_EMBED__;
-    c.renderer_url = window.__CURL_LOCAL_EMBED__;
-    c.hume_embed_url = window.__CURL_LOCAL_EMBED__;
-    c.openai_renderer_url = window.__CURL_LOCAL_EMBED__;
-    c.hume_runtime_auth_endpoint = '';
-    c.allow_hume_authless_connect = false;
-    c.unity_launch_ring_image_url = '';
-    c.character_background_url = '';
-    c.openai_center_visual_url = '';
-    c.signal_portrait_url = '';
-    c.floating_launcher_enabled = false;
-  })();
-  </script>
+  <!-- Curl Maxwell voice stack (old Claire/Clerk-pattern scripts) -->
 
-  <!-- hume_auth_bootstrap removed: GPT Live only -->
-  <script src="./assets/cognition/curl/curl_character_config.js?v=20261012-curl-marin-textmod-1"></script>
-  <script src="./assets/cognition/curl/curl_voice_widget.js?v=20261012-curl-front-noicon-j1"></script>
+  <script>
+    // Local static testing: same-origin auth first, Unity fallback second.
+    window.MAXWELLIAN_HUME_RUNTIME_AUTH_ENDPOINT = "/api/hume/runtime-auth";
+    window.MAXWELLIAN_RUNTIME_AUTH_ENDPOINT = "/api/hume/runtime-auth";
+    window.MAXWELLIAN_FORCE_RUNTIME_AUTH_BOOTSTRAP = true;
+    window.__CURL_FORCE_NO_FLOAT__ = true;
+    window.__CURL_LOCAL_EMBED__ = "./assets/cognition/curl/openai_renderer/";
+    window.MAXWELLIAN_HUME = window.MAXWELLIAN_HUME || {};
+    window.MAXWELLIAN_HUME.embed_url = window.__CURL_LOCAL_EMBED__;
+    window.MAXWELLIAN_HUME.renderer_url = window.__CURL_LOCAL_EMBED__;
+    window.MAXWELLIAN_HUME.hume_embed_url = window.__CURL_LOCAL_EMBED__;
+    window.MAXWELLIAN_HUME.allow_hume_authless_connect = true;
+    (function preloadCurlAuth() {
+      var endpoints = [
+        "/api/hume/runtime-auth",
+        "/api/hume/runtime-auth.json",
+        "https://unityenergy.com/api/hume/runtime-auth",
+        "https://unityenergy.com/api/hume/runtime-auth.json"
+      ];
+      function apply(payload, endpoint) {
+        if (!payload || typeof payload !== "object") return false;
+        var auth = payload.auth || payload.runtime_auth || payload.runtimeAuth || payload;
+        if (!auth || typeof auth !== "object") return false;
+        var type = String(auth.type || "").trim() || "apiKey";
+        var value = String(auth.value || auth.accessToken || auth.apiKey || "").trim();
+        if (!value) return false;
+        var normalized = { type: type, value: value };
+        window.MAXWELLIAN_HUME_RUNTIME_AUTH = normalized;
+        window.MAXWELLIAN_HUME_AUTH = normalized;
+        window.MAXWELLIAN_OPENAI_RUNTIME_AUTH = normalized;
+        window.MAXWELLIAN_ACTIVE_RUNTIME_AUTH_ENDPOINT = endpoint || "/api/hume/runtime-auth";
+        window.MAXWELLIAN_HUME = window.MAXWELLIAN_HUME || {};
+        window.MAXWELLIAN_HUME.auth = normalized;
+        window.MAXWELLIAN_HUME.hume_runtime_auth_endpoint = window.MAXWELLIAN_ACTIVE_RUNTIME_AUTH_ENDPOINT;
+        window.MAXWELLIAN_HUME.voice_id = window.MAXWELLIAN_HUME.voice_id || "23982fd1-d6a5-4acc-b396-2454b5715d43";
+        window.MAXWELLIAN_HUME.config_id = window.MAXWELLIAN_HUME.config_id || "242d8c4f-bb9c-49e2-9e3e-2a4bc59061cf";
+        window.MAXWELLIAN_HUME.allow_hume_authless_connect = true;
+        try { sessionStorage.setItem("maxwellian_hume_runtime_auth_v1", JSON.stringify(normalized)); } catch (e) {}
+        console.info("[Curl] runtime auth ready via", endpoint, type);
+        return true;
+      }
+      function tryAt(i) {
+        if (i >= endpoints.length) {
+          console.warn("[Curl] runtime auth preload failed all endpoints");
+          return;
+        }
+        var ep = endpoints[i];
+        fetch(ep, {
+          method: "GET",
+          mode: "cors",
+          credentials: ep.indexOf("http") === 0 ? "omit" : "same-origin",
+          cache: "no-store",
+          headers: { Accept: "application/json" }
+        })
+          .then(function (r) { return r && r.ok ? r.json() : null; })
+          .then(function (payload) {
+            if (!apply(payload, ep)) tryAt(i + 1);
+          })
+          .catch(function () { tryAt(i + 1); });
+      }
+      tryAt(0);
+    })();
+  </script>
+  <script src="./assets/cognition/curl/hume_auth_bootstrap.js?v=20260831-curl-select-pos-1"></script>
+  <script src="./assets/cognition/curl/curl_character_config.js?v=20261012-curl-openai-form-1"></script>
+  <script src="./assets/cognition/curl/curl_voice_widget.js?v=20261012-curl-openai-form-1"></script>
   <script src="./assets/cognition/host_environment_continuity.js?v=20260831-curl-select-pos-1"></script>
   
   <script src="./assets/cognition/cp_narration_journey.js?v=20260831-tim-qa-narration-1"></script>
 
   
-  <script src="./assets/cognition/curl/curl_host_controller.js?v=20261012-curl-marin-textmod-1"></script>
-<script id="cp-curl-marin-live">
-(function () {
-  // GPT Live only — no Hume runtime-auth, no hume_renderer.
-  try {
-    window.MAXWELLIAN_HUME_RUNTIME_AUTH_ENDPOINT = '';
-    window.MAXWELLIAN_RUNTIME_AUTH_ENDPOINT = '';
-    window.MAXWELLIAN_ACTIVE_RUNTIME_AUTH_ENDPOINT = '';
-    window.__CURL_LOCAL_EMBED__ = './assets/cognition/curl/openai_renderer/index.html?v=20261012-no-hume-curl-clerk-i1';
-  } catch (e) {}
-  function paint(c) {
-    if (!c || typeof c !== 'object') return;
-    var id = String(c.character_id || c.default_character_id || '').toLowerCase();
-    var name = String(c.character_name || '').toLowerCase();
-    if (id.indexOf('clerk') !== -1 && id.indexOf('curl') === -1) return;
-    if (id.indexOf('curl') === -1 && name.indexOf('curl') === -1) return;
-    c.voice_engine = 'openai';
-    c.openai_voice = 'marin';
-    c.voice_id = 'marin';
-    c.openai_realtime_model = 'gpt-live-1';
-    c.openai_live_api = true;
-    c.openai_session_endpoint = '/api/openai/realtime/session';
-    c.openai_live_session_endpoint = '/api/openai/live/session';
-    c.sessionEndpoint = '/api/openai/realtime/session';
-    c.openai_renderer_url = './assets/cognition/curl/openai_renderer/index.html?v=20261012-no-hume-curl-clerk-i1';
-    c.embed_url = './assets/cognition/curl/openai_renderer/index.html?v=20261012-no-hume-curl-clerk-i1';
-    c.renderer_url = './assets/cognition/curl/openai_renderer/index.html?v=20261012-no-hume-curl-clerk-i1';
-    c.hume_embed_url = './assets/cognition/curl/openai_renderer/index.html?v=20261012-no-hume-curl-clerk-i1';
-    c.hume_runtime_auth_endpoint = '';
-    c.allow_hume_authless_connect = false;
-    c.allow_openai_fallback = true;
-    c.openai_center_visual_url = 'assets/cognition-icon-master.png';
-    c.unity_launch_ring_image_url = '';
-    c.character_background_url = '';
-    c.openai_center_visual_url = '';
-    c.signal_portrait_url = '';
-    c.floating_launcher_enabled = false;
-    c.use_unity_start_gate = true;
-  }
-  function apply() { paint(window.MAXWELLIAN_HUME); }
-  apply();
-  document.addEventListener('DOMContentLoaded', apply);
-  setTimeout(apply, 0);
-  setTimeout(apply, 200);
-})();
-</script>
+  <script src="./assets/cognition/curl/curl_host_controller.js?v=20261012-curl-openai-form-1"></script>
 
+<script src="./assets/cognition/cp_viewport_fit.js?v=20261011-bg-crop-sides-2"></script>
 </body>
 </html>

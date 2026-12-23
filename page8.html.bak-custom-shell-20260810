@@ -4,21 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Cognition Partner — Speak with Clerk</title>
-  <meta name="description" content="Cognition Partner experience">
-  <meta property="og:type" content="website">
-  <meta property="og:site_name" content="Cognition Partner">
-  <meta property="og:title" content="The Future of Human Thinking">
-  <meta property="og:description" content="Cognition Partner experience">
-  <meta property="og:url" content="https://cognitionpartner.ai/experience-clerk.html">
-  <meta property="og:image" content="https://cognitionpartner.ai/cp-thk-icon-512.png?cp_og=20260902-og-logo-summary-1">
-  <meta property="og:image:alt" content="Cognition Partner">
-  <meta property="og:image:type" content="image/png">
-  <meta property="og:image:width" content="512">
-  <meta property="og:image:height" content="512">
-  <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="The Future of Human Thinking">
-  <meta name="twitter:description" content="Cognition Partner experience">
-  <meta name="twitter:image" content="https://cognitionpartner.ai/cp-thk-icon-512.png?cp_og=20260902-og-logo-summary-1">
+  <meta name="description" content="Cognition Partner Unity Clerk demo">
   <link rel="shortcut icon" href="cp-thk-favicon.ico?cp_icon=20260722a">
   <link rel="icon" type="image/x-icon" href="cp-thk-favicon.ico?cp_icon=20260722a">
   <link rel="icon" type="image/png" sizes="192x192" href="cp-thk-icon-192.png?cp_icon=20260722a">
@@ -26,7 +12,7 @@
   <link rel="apple-touch-icon" sizes="180x180" href="cp-thk-apple-touch-icon.png?cp_icon=20260722a">
   <link rel="manifest" href="site.webmanifest?cp_icon=20260722a">
   <meta name="theme-color" content="#2f5e4f">
-  <link rel="stylesheet" href="./styles.css?v=20260828-why-listen-gap-force20-1">
+  <link rel="stylesheet" href="./styles.css?v=20260809-clerk-simple21">
   <style>
     .cp-clerk-page {
       width: min(1820px, calc(100% - 12px));
@@ -45,11 +31,11 @@
       display: block;
       object-fit: cover;
       object-position: 50% 0%;
-      /* Dimmed CP Possibility 3 stage so MEET CLERK + center glow lead */
-      filter: saturate(0.9) brightness(0.78);
+      /* Keep Unity site readable — this is a preview of where they can go next */
+      filter: saturate(0.97) brightness(0.97);
       transition: filter 0.85s ease;
     }
-    /* Gradient dim: Cognition Team art remains, center energy stays readable under MEET CLERK */
+    /* Soft dim: site stays visible, SPEAK WITH CLERK is the focus */
     .cp-clerk-page-dim {
       position: absolute;
       inset: 0;
@@ -57,18 +43,18 @@
       pointer-events: none;
       opacity: 1;
       background:
-        /* Bright pocket around center energy / MEET CLERK */
-        radial-gradient(circle at 50% 46%, rgba(255, 248, 230, 0.14) 0%, rgba(255, 244, 216, 0.05) 16%, rgba(12, 16, 24, 0) 34%),
-        /* Stronger vignette so the stage focuses on the glow */
-        radial-gradient(circle at 50% 48%, rgba(12, 16, 24, 0.08) 0%, rgba(10, 14, 22, 0.34) 42%, rgba(6, 10, 16, 0.58) 100%),
-        linear-gradient(180deg, rgba(10, 14, 22, 0.28) 0%, rgba(8, 12, 18, 0.36) 48%, rgba(6, 10, 16, 0.5) 100%);
+        /* Brighter pocket around button / center energy */
+        radial-gradient(circle at 50% 38%, rgba(255, 248, 230, 0.08) 0%, rgba(255, 244, 216, 0.02) 18%, rgba(12, 16, 24, 0) 36%),
+        /* Gentle edge vignette so the CTA reads first */
+        radial-gradient(circle at 50% 45%, rgba(12, 16, 24, 0.02) 0%, rgba(12, 16, 24, 0.12) 48%, rgba(10, 14, 22, 0.28) 100%),
+        linear-gradient(180deg, rgba(12, 16, 24, 0.1) 0%, rgba(10, 14, 22, 0.14) 48%, rgba(8, 12, 18, 0.22) 100%);
       transition: opacity 0.85s ease, background 0.85s ease;
     }
     /* Center circular glow — soft-feathered rim so it blends into the site art */
     .cp-clerk-page-glow {
       position: absolute;
       left: 50%;
-      top: 48%;
+      top: 42%;
       /* Oversize the canvas so the fade can finish before the box edge */
       width: clamp(420px, 52vw, 920px);
       aspect-ratio: 1 / 1;
@@ -76,15 +62,15 @@
       transform: translate(-50%, -50%) scale(1);
       z-index: 3;
       pointer-events: none;
-      opacity: 1;
+      opacity: 0.92;
       background: radial-gradient(
         circle,
-        rgba(255, 252, 236, 0.95) 0%,
-        rgba(255, 236, 170, 0.78) 16%,
-        rgba(248, 214, 120, 0.48) 32%,
-        rgba(236, 186, 86, 0.28) 48%,
-        rgba(223, 162, 55, 0.14) 62%,
-        rgba(223, 162, 55, 0.05) 76%,
+        rgba(255, 250, 236, 0.82) 0%,
+        rgba(252, 236, 190, 0.58) 18%,
+        rgba(245, 214, 132, 0.34) 34%,
+        rgba(232, 186, 92, 0.18) 50%,
+        rgba(223, 162, 55, 0.08) 64%,
+        rgba(223, 162, 55, 0.03) 76%,
         rgba(223, 162, 55, 0) 90%
       );
       /* Extra optical feather — kills the crisp disc rim */
@@ -138,12 +124,12 @@
       font-family: "Inter", "Avenir Next", "Segoe UI", Arial, sans-serif;
     }
 
-    /* MEET CLERK sits just above the center energy glow */
+    /* SPEAK WITH CLERK = primary focus on this page */
     .cp-clerk-speak-btn {
       position: absolute;
       left: 50%;
-      top: 39%;
-      transform: translate(-50%, -50%);
+      top: 34%;
+      transform: translateX(-50%);
       z-index: 8;
       min-width: clamp(260px, 26vw, 390px);
       min-height: 66px;
@@ -184,7 +170,7 @@
       font-weight: 600;
     }
     .cp-clerk-speak-btn:hover {
-      transform: translate(-50%, calc(-50% - 3px));
+      transform: translateX(-50%) translateY(-3px);
       border-color: rgba(248, 220, 150, 0.98);
       filter: brightness(1.04);
       box-shadow:
@@ -195,7 +181,7 @@
         inset 0 -10px 18px rgba(255, 236, 180, 0.28);
     }
     .cp-clerk-speak-btn:active {
-      transform: translate(-50%, calc(-50% - 1px));
+      transform: translateX(-50%) translateY(-1px);
       filter: brightness(1.01);
       box-shadow:
         0 10px 22px rgba(0, 0, 0, 0.32),
@@ -502,27 +488,16 @@
       box-shadow: none !important;
       pointer-events: none !important;
     }
-    /* Keep renderer mounted and audible. Opacity 0 can block audio/WebAudio in some browsers. */
     .cp-clerk-onepage #clerkVoiceFrame,
     .cp-clerk-onepage .clerk-voice-frame {
       position: fixed !important;
-      right: 12px !important;
-      bottom: 12px !important;
-      left: auto !important;
-      top: auto !important;
-      width: 320px !important;
-      height: 240px !important;
-      opacity: 0.02 !important; /* nearly invisible but not fully suppressed */
+      left: 12px !important;
+      top: 12px !important;
+      width: 360px !important;
+      height: 280px !important;
+      opacity: 0 !important;
       pointer-events: none !important;
       border: 0 !important;
-      z-index: 2 !important;
-    }
-    /* During live debug, allow temporary visible renderer with ?debugClerkFrame=1 */
-    body.cp-clerk-debug-frame .cp-clerk-onepage #clerkVoiceFrame,
-    body.cp-clerk-debug-frame .cp-clerk-onepage .clerk-voice-frame {
-      opacity: 1 !important;
-      pointer-events: auto !important;
-      z-index: 50 !important;
     }
     .cp-clerk-onepage #clerkVoiceStartBtn,
     .cp-clerk-onepage .clerk-voice-start-btn {
@@ -647,48 +622,24 @@
       };
     })();
   </script>
-  <script src="./assets/cognition/cp_openai_live_api_base.js?v=20261020-visitor-live-worker-1"></script>
-<script src="./assets/unity/clerk/clerk_character_config.js?v=20261019-openai-live-only-1"></script>
-  
-<script id="cp-openai-live-only">
-(function () {
-  try {
-    window.MAXWELLIAN_HUME = window.MAXWELLIAN_HUME || {};
-    var c = window.MAXWELLIAN_HUME;
-    c.voice_engine = 'openai';
-    c.runtime_auth_bootstrap_enabled = false;
-    c.runtime_auth_endpoint = '';
-    c.hume_runtime_auth_endpoint = '';
-    c.authless_hume_connection = false;
-    c.hume_api_key = '';
-    c.hume_config_id = '';
-    c.openai_session_endpoint = 'https://openai-live-session.relay-3b0.workers.dev/api/openai/realtime/session';
-    c.openai_live_session_endpoint = 'https://openai-live-session.relay-3b0.workers.dev/api/openai/live/session';
-    c.openai_live_api = true;
-    if (!c.openai_realtime_model) c.openai_realtime_model = 'gpt-live-1';
-    if (!c.openai_model) c.openai_model = 'gpt-live-1';
-    if (c.widget_url && /openai_renderer/i.test(String(c.widget_url))) {
-      c.widget_url = String(c.widget_url).replace(/openai_renderer/ig, 'openai_renderer');
-    }
-  } catch (e) {}
-})();
-</script>
-<script src="./assets/unity/clerk/clerk_voice_widget.js?v=20261020-cp-clerk-p3-1"></script>
+  <script src="./assets/kuranda/clare/hume_auth_bootstrap.js?v=20260810-clerkfix-local1"></script>
+  <script src="./assets/kuranda/clare/hume_character_config.js?v=20260810-clerkfix-local1"></script>
+  <script src="./assets/kuranda/clare/claire_voice_widget.js?v=20260810-clerkfix-local1"></script>
 </head>
 <body class="home-page cp-clerk-onepage">
   <main class="site-wrap">
     <section class="cp-clerk-page" id="cpClerkPage" aria-label="Speak with Clerk">
-      <img class="cp-clerk-page-image" src="./assets/CognitionPartner_p13.png?cp_bg=20261020-clerk-stage-p13-1" alt="Cognition Partner — Possibility 3 Cognition Team">
+      <img class="cp-clerk-page-image" src="./assets/unityenergy_p1.png?cp_mock=20260809b" alt="Unity Energy">
       <div class="cp-clerk-page-dim" aria-hidden="true"></div>
       <div class="cp-clerk-page-glow" aria-hidden="true"></div>
 
       <nav class="cp-clerk-page-nav" aria-label="Page navigation">
-        <a href="./page13.html?v=20260830-p13-1">Back</a>
+        <a href="./page5.html?v=20260810-logo-match-p5">Back</a>
         <a href="./index.html">Home</a>
       </nav>
 
-      <button class="cp-clerk-speak-btn" id="cpSpeakWithClerkBtn" type="button" aria-label="Meet Clerk">
-        Meet Clerk
+      <button class="cp-clerk-speak-btn" id="cpSpeakWithClerkBtn" type="button">
+        Speak with Clerk
         <small>SELECT</small>
       </button>
 
@@ -704,7 +655,7 @@
             <canvas id="cpClerkTalkWaveCanvas" width="640" height="72"></canvas>
           </div>
           <div class="cp-clerk-presence-name">Meet with Clerk</div>
-          <div class="cp-clerk-presence-title">J. Clerk Maxwell — Cognition Team Host</div>
+          <div class="cp-clerk-presence-title">J. Clerk Maxwell, Unity Chief Scientist</div>
         </div>
         <div class="cp-clerk-presence-controls">
           <button class="cp-clerk-bottom-btn" id="cpClerkBottomBtn" type="button">
@@ -959,73 +910,53 @@
 
       const resolveCpClerkRuntimeUrl = (relativePath) => {
         try {
-          return new URL('./assets/unity/clerk/' + String(relativePath || '').replace(/^\.?\//, ''), window.location.href).toString();
+          return new URL('./assets/kuranda/clare/' + String(relativePath || '').replace(/^\.?\//, ''), window.location.href).toString();
         } catch (_err) {
-          return './assets/unity/clerk/' + String(relativePath || '').replace(/^\.?\//, '');
+          return './assets/kuranda/clare/' + String(relativePath || '').replace(/^\.?\//, '');
         }
       };
       const getClerkLibraryContext = async () => {
         if (clerkLibraryContextCache) return clerkLibraryContextCache;
         if (clerkLibraryContextLoading) return clerkLibraryContextLoading;
         clerkLibraryContextLoading = (async () => {
-          const parts = [];
-          const files = [
-            'knowledge/CLERK_CP_POSSIBILITY3_STORY.md?v=20261020-cp-p3-story-1',
-            'knowledge/HOST_FAQ.md?v=20261020-host-faq-1',
-            'knowledge/HOST_QUICK_REFERENCE.md?v=20261020-host-quickref-1',
-            'knowledge/CLERK_IDENTITY_PACK.md?v=20260811-clerk-intro-spirit1',
-            'knowledge/CLERK_DEMO_KNOWLEDGE_PACK.md?v=20260811-clerk-intro-spirit1',
-            'knowledge/SpeakWithClerkOnBoard.md?v=20260811-clerk-intro-spirit1'
-          ];
-          for (let i = 0; i < files.length; i += 1) {
-            try {
-              const response = await window.fetch(resolveCpClerkRuntimeUrl(files[i]), { cache: 'no-store' });
-              if (response && response.ok) {
-                const text = await response.text();
-                if (text && text.trim().length > 80) parts.push(text.trim());
+          const defaultContext =
+            'MAXWELLIAN LIBRARY DEMO CONTEXT:\n' +
+            '- Clerk Maxwell is connected to Maxwellian Library knowledge.\n' +
+            '- Primary doctrine is Measure, Manage (M P T S), Exchange.\n' +
+            '- Stay educational and practical; never invent data or guarantees.\n' +
+            '- This Cognition Partner host is not page-aware and should not mention page numbers or page layout.\n';
+          try {
+            const packUrl = resolveCpClerkRuntimeUrl('knowledge/CLERK_DEMO_INITIATION_PREP.md?v=20260810-clerk-demo-init1');
+            const response = await window.fetch(packUrl, { cache: 'no-store' });
+            if (response && response.ok) {
+              const text = await response.text();
+              if (text && text.trim().length > 120) {
+                clerkLibraryContextCache = text.trim();
+                return clerkLibraryContextCache;
               }
-            } catch (_err) {}
-          }
-          if (parts.length) {
-            clerkLibraryContextCache = parts.join('\n\n---\n\n');
-            return clerkLibraryContextCache;
-          }
-          clerkLibraryContextCache =
-            'CP POSSIBILITY 3 / UNITY COGNITION TEAM DEMO:\n' +
-            '- On cognitionpartner.ai you explain how Unity Energy was built with Cognition Partner methods.\n' +
-            '- Continuity, cognitive re-entry, libraries, hosts, team architecture; 2020 founding/disruption era.\n' +
-            '- Prefer that story over a pure MPTS lecture unless asked.\n' +
-            '- Always Mr. Howell. Never invent guarantees.\n\n' +
-            'Hello. I\'m Clerk Maxwell — Host for the Unity Energy Cognition Team demo on Cognition Partner. Ask me how we built Unity with continuous partnership.';
+            }
+          } catch (_err) {}
+          clerkLibraryContextCache = defaultContext + '\n\n' +
+            'CLERK DEMO INITIATION PREP:\n' +
+            'Hello.\n' +
+            'I’m Clerk Maxwell.\n' +
+            'My name was chosen in honor of James Clerk Maxwell. ' +
+            'I am the Cognition Partner for Unity Energy, here to help visitors explore our research journey and ask questions.\n' +
+            'Whenever you’re ready, ask me anything. Let’s explore it together.';
           return clerkLibraryContextCache;
         })();
         const loaded = await clerkLibraryContextLoading;
         clerkLibraryContextLoading = null;
         return loaded;
       };
-      
-      // DIAG: allow temporary config override to prove channel
-      // ?clerkProbe=claire  -> use known-working Claire EVI ids
-      // default remains Clerk production ids
-      const __qs = new URLSearchParams(window.location.search);
-      const __probe = String(__qs.get('clerkProbe') || '').toLowerCase();
-      const CLERK_CONFIG_ID_DEFAULT = '242d8c4f-bb9c-49e2-9e3e-2a4bc59061cf'; // live Unity production Clerk EVI config
-      const CLERK_VOICE_ID_DEFAULT = '316eb863-97d3-4708-9dba-ccd6e3d21265'; // live Unity production Clerk voice
-      const CLAIRE_CONFIG_ID = '242d8c4f-bb9c-49e2-9e3e-2a4bc59061cf';
-      const CLAIRE_VOICE_ID = '23982fd1-d6a5-4acc-b396-2454b5715d43';
-
-      const CLERK_CONFIG_ID = (__probe === 'claire') ? CLAIRE_CONFIG_ID : CLERK_CONFIG_ID_DEFAULT;
-      const CLERK_VOICE_ID = (__probe === 'claire') ? CLAIRE_VOICE_ID : CLERK_VOICE_ID_DEFAULT;
-      if (__probe === 'claire') {
-        console.warn('[cp-page8] PROBE MODE: using Claire EVI config/voice to test channel open');
-      }
-
+      const CLERK_CONFIG_ID = '316eb863-97d3-4708-9dba-ccd6e3d21265';
+      const CLERK_VOICE_ID = CLERK_CONFIG_ID;
 
       const applyClerkConfig = () => {
         if (!window.MAXWELLIAN_HUME || typeof window.MAXWELLIAN_HUME !== 'object') return false;
         const portrait = resolveCpAssetUrl('ClerkMaxwell_60423t.png');
-        const embedUrl = resolveCpClerkRuntimeUrl('openai_renderer/index.html?v=20261020-clerk-syntax-fix1');
-        const onboardUrl = resolveCpClerkRuntimeUrl('knowledge/SpeakWithClerkOnBoard.md?v=20260811-clerk-intro-spirit1');
+        const embedUrl = resolveCpClerkRuntimeUrl('hume_renderer/index.html?v=20260810-p1-r4');
+        const onboardUrl = resolveCpClerkRuntimeUrl('knowledge/CLERK_DEMO_INITIATION_PREP.md?v=20260810-clerk-demo-init1');
 
         // Critical: page8 is outside Unity allowlist. Disable page lock for CP demo.
         window.MAXWELLIAN_HUME.clerk_page_access_control_enabled = false;
@@ -1038,50 +969,26 @@
         window.MAXWELLIAN_HUME.default_character_id = 'clerk-maxwell';
         window.MAXWELLIAN_HUME.default_context_source = 'maxwellian-library-session';
         window.MAXWELLIAN_HUME.lock_character_to_default = true;
-        window.MAXWELLIAN_HUME.voice_engine = 'openai';
-        window.MAXWELLIAN_HUME.voice_engine_preference = 'openai';
-        window.MAXWELLIAN_HUME.openai_voice = 'vesper';
-        window.MAXWELLIAN_HUME.openai_realtime_model = 'gpt-live-1';
-        window.MAXWELLIAN_HUME.openai_live_api = true;
-        window.MAXWELLIAN_HUME.openai_session_endpoint = 'https://openai-live-session.relay-3b0.workers.dev/api/openai/realtime/session';
-        window.MAXWELLIAN_HUME.openai_live_session_endpoint = 'https://openai-live-session.relay-3b0.workers.dev/api/openai/live/session';
-        window.MAXWELLIAN_HUME.openai_renderer_url = resolveCpClerkRuntimeUrl('openai_renderer/index.html?v=20261020-clerk-syntax-fix1');
-        window.MAXWELLIAN_HUME.renderer_url = window.MAXWELLIAN_HUME.openai_renderer_url;
-        window.MAXWELLIAN_HUME.hume_embed_url = window.MAXWELLIAN_HUME.openai_renderer_url;
-        // GPT Live only — do not require Hume runtime-auth for Clerk demo
-        window.MAXWELLIAN_HUME.hume_runtime_auth_endpoint = '';
-        window.MAXWELLIAN_HUME.runtime_auth_endpoint = '';
-        window.MAXWELLIAN_HUME.allow_hume_authless_connect = false;
-        window.MAXWELLIAN_hume_runtime_auth_endpoint = '';
-        window.MAXWELLIAN_runtime_auth_endpoint = '';
-        window.MAXWELLIAN_FORCE_RUNTIME_AUTH_BOOTSTRAP = false;
+        window.MAXWELLIAN_HUME.voice_engine = 'hume';
+        window.MAXWELLIAN_HUME.voice_engine_preference = 'hume';
         window.MAXWELLIAN_HUME.allow_openai_fallback = false;
         window.MAXWELLIAN_HUME.allow_openai_voice_fallback = false;
         window.MAXWELLIAN_HUME.hume_config_id = CLERK_CONFIG_ID;
-        window.MAXWELLIAN_HUME.config_id = CLERK_CONFIG_ID;
-        try { delete window.MAXWELLIAN_HUME.config_version; } catch (_e) { window.MAXWELLIAN_HUME.config_version = undefined; }
-        // Critical: do not pass config UUID as voice_id (breaks EVI audio).
         window.MAXWELLIAN_HUME.hume_voice_id = CLERK_VOICE_ID;
-        window.MAXWELLIAN_HUME.voice_id = 'vesper';
-        window.MAXWELLIAN_HUME.openai_voice = 'vesper'; // CP Live path: never use Hume UUID as voice
-        window.MAXWELLIAN_HUME.experimental_force_voice_id_as_config_id = false;
-        window.MAXWELLIAN_HUME.voice_engine = 'openai';
-        window.MAXWELLIAN_HUME.allow_openai_fallback = false;
-        window.MAXWELLIAN_HUME.allow_openai_voice_fallback = false;
-        // GPT Live only — keep Hume auth disabled (do not re-enable production Hume endpoints)
-        window.MAXWELLIAN_HUME.allow_hume_authless_connect = false;
-        window.MAXWELLIAN_HUME.hume_runtime_auth_endpoint = '';
-        window.MAXWELLIAN_HUME.runtime_auth_endpoint = '';
-        window.MAXWELLIAN_hume_runtime_auth_endpoint = '';
-        window.MAXWELLIAN_runtime_auth_endpoint = '';
-        window.MAXWELLIAN_FALLBACK_runtime_auth_endpoint = '';
-        window.MAXWELLIAN_FORCE_RUNTIME_AUTH_BOOTSTRAP = false;
+        window.MAXWELLIAN_HUME.config_id = CLERK_CONFIG_ID;
+        window.MAXWELLIAN_HUME.voice_id = CLERK_VOICE_ID;
 
-        // Point assets at Cognition Partner local package paths (OpenAI renderer).
+        // Use production Unity runtime-auth first so CP host 404 probes do not delay launch.
+        window.MAXWELLIAN_HUME.hume_runtime_auth_endpoint = 'https://unityenergy.com/api/hume/runtime-auth';
+        window.MAXWELLIAN_HUME.runtime_auth_endpoint = 'https://unityenergy.com/api/hume/runtime-auth';
+        window.MAXWELLIAN_HUME.allow_hume_authless_connect = true;
+        window.MAXWELLIAN_HUME_RUNTIME_AUTH_ENDPOINT = 'https://unityenergy.com/api/hume/runtime-auth';
+        window.MAXWELLIAN_RUNTIME_AUTH_ENDPOINT = 'https://unityenergy.com/api/hume/runtime-auth';
+        window.MAXWELLIAN_FALLBACK_RUNTIME_AUTH_ENDPOINT = 'https://unityenergy.com/api/hume/runtime-auth';
+        window.MAXWELLIAN_FORCE_RUNTIME_AUTH_BOOTSTRAP = true;
+
+        // Point assets at Cognition Partner local package paths.
         window.MAXWELLIAN_HUME.embed_url = embedUrl;
-        window.MAXWELLIAN_HUME.renderer_url = embedUrl;
-        window.MAXWELLIAN_HUME.hume_embed_url = embedUrl;
-        window.MAXWELLIAN_HUME.openai_renderer_url = embedUrl;
         window.MAXWELLIAN_HUME.clerk_onboard_primer_url = onboardUrl;
         window.MAXWELLIAN_HUME.character_avatar_url = portrait;
         window.MAXWELLIAN_HUME.signal_portrait_url = portrait;
@@ -1090,11 +997,11 @@
 
         // Disable start-gate stall: on widget ready, widget auto-sends config + starts.
         // Page8 still clicks native start after ready as a backup.
-        window.MAXWELLIAN_HUME.use_unity_start_gate = false;
-        window.MAXWELLIAN_HUME.force_unity_start_gate = false;
+        window.MAXWELLIAN_HUME.use_unity_start_gate = true;
+        window.MAXWELLIAN_HUME.force_unity_start_gate = true;
         window.MAXWELLIAN_HUME.preflight_microphone_on_launch = true;
         window.MAXWELLIAN_HUME.openai_auto_greeting_enabled = true;
-        window.MAXWELLIAN_HUME.openai_auto_greeting_text = 'Hello. I’m Clerk Maxwell — your Host for the Unity Energy Cognition Team demonstration on Cognition Partner. Ask me how we built Unity with continuous partnership.';
+        window.MAXWELLIAN_HUME.openai_auto_greeting_text = 'Hello. I’m Clerk Maxwell.';
         window.MAXWELLIAN_HUME.openai_delayed_followup_enabled = false;
 
         // Keep CP demo focused: no lead capture / page awareness friction.
@@ -1125,15 +1032,13 @@
             hume_config_id: CLERK_CONFIG_ID,
             hume_voice_id: CLERK_VOICE_ID,
             config_id: CLERK_CONFIG_ID,
-            voice_id: 'vesper',
-            openai_voice: 'vesper',
+            voice_id: CLERK_VOICE_ID,
             session_variables: Object.assign({}, existingClerk.session_variables || {}, {
               character_name: 'Clerk Maxwell',
-              character_role: 'Cognition Team Host — Unity Energy demo on Cognition Partner',
-              library_authority: 'Cognition Partner Possibility 3 + Maxwellian public packs',
+              character_role: 'Chief Scientist at Unity Energy',
+              library_authority: 'Maxwellian Library',
               page_aware: 'false',
-              content_aware: 'cp-possibility3-story',
-              surface: 'cognitionpartner-possibility3'
+              content_aware: 'library-only'
             })
           })
         };
@@ -1183,28 +1088,20 @@
         if (candidate.type === 'accessToken') {
           window.MAXWELLIAN_HUME_ACCESS_TOKEN = candidate.value;
           window.MAXWELLIAN_OPENAI_ACCESS_TOKEN = candidate.value;
-          bag.accessToken = candidate.value;
         } else if (candidate.type === 'apiKey') {
           window.MAXWELLIAN_HUME_API_KEY = candidate.value;
           window.MAXWELLIAN_OPENAI_API_KEY = candidate.value;
-          bag.apiKey = candidate.value;
         }
         if (window.MAXWELLIAN_HUME && typeof window.MAXWELLIAN_HUME === 'object') {
-          window.MAXWELLIAN_HUME.auth = {
-            type: candidate.type,
-            value: candidate.value,
-            accessToken: candidate.type === 'accessToken' ? candidate.value : undefined,
-            apiKey: candidate.type === 'apiKey' ? candidate.value : undefined
-          };
+          window.MAXWELLIAN_HUME.auth = { type: candidate.type, value: candidate.value };
         }
         if (typeof window.setMaxwellianHumeAuth === 'function') {
-          try { window.setMaxwellianHumeAuth({ type: candidate.type, value: candidate.value }); } catch (_e) {}
+          try { window.setMaxwellianHumeAuth(candidate); } catch (_e) {}
         }
         try {
-          window.sessionStorage.setItem('MAXWELLIAN_HUME_RUNTIME_AUTH', JSON.stringify({ type: candidate.type, value: candidate.value }));
-          window.sessionStorage.setItem('MAXWELLIAN_OPENAI_RUNTIME_AUTH', JSON.stringify({ type: candidate.type, value: candidate.value }));
+          window.sessionStorage.setItem('MAXWELLIAN_HUME_RUNTIME_AUTH', JSON.stringify(bag));
+          window.sessionStorage.setItem('MAXWELLIAN_OPENAI_RUNTIME_AUTH', JSON.stringify(bag));
         } catch (_e) {}
-        console.info('[cp-page8] runtime auth applied', candidate.type, String(candidate.value || '').slice(0, 6) + '…');
         return true;
       };
 
@@ -1226,23 +1123,15 @@
       // Claire-style: fetch credentials before launch so renderer does not start authless-dead.
       const ensureClerkRuntimeAuth = async () => {
         applyClerkConfig();
-        // GPT Live path does not need Hume runtime-auth
-        try {
-          const eng = String((window.MAXWELLIAN_HUME && window.MAXWELLIAN_HUME.voice_engine) || '').toLowerCase();
-          if (eng === 'openai' || window.MAXWELLIAN_HUME.openai_live_api === true) {
-            console.info('[cp-clerk] GPT Live path — skipping Hume runtime-auth gate');
-            return true;
-          }
-        } catch (_e) {}
         if (hasRuntimeAuth()) return true;
 
         const endpoints = [
-          '',
-          '.json',
-          '',
-          '',
-          new URL('../../..', window.location.href).toString(),
-          new URL('../../..', window.location.href).toString()
+          'https://unityenergy.com/api/hume/runtime-auth',
+          'https://unityenergy.com/api/hume/runtime-auth.json',
+          '/api/hume/runtime-auth',
+          '/api/hume/runtime-auth.json',
+          new URL('../../../api/hume/runtime-auth', window.location.href).toString(),
+          new URL('../../../api/hume/runtime-auth.json', window.location.href).toString()
         ];
 
         for (let i = 0; i < endpoints.length; i += 1) {
@@ -1476,32 +1365,21 @@
           return true;
         }
         try {
-          const stream = await Promise.race([
-            navigator.mediaDevices.getUserMedia({ audio: true }),
-            new Promise((_, reject) => window.setTimeout(() => reject(new Error('mic-timeout')), 2500))
-          ]);
+          const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
           try {
-            if (stream && stream.getTracks) {
-              stream.getTracks().forEach((track) => {
-                try { track.stop(); } catch (_e) {}
-              });
-            }
+            stream.getTracks().forEach((track) => {
+              try { track.stop(); } catch (_e) {}
+            });
           } catch (_e) {}
           return true;
         } catch (err) {
-          const msg = String(err && err.message ? err.message : err || '').toLowerCase();
           const name = String(err && err.name ? err.name : '').toLowerCase();
-          if (msg.includes('mic-timeout')) {
-            // Don't block launch; renderer will request mic.
-            console.warn('[cp-page8] mic preflight timed out; continuing launch');
-            return true;
-          }
           if (name === 'notallowederror' || name === 'securityerror' || name === 'permissiondeniederror') {
-            window.alert('Microphone permission is blocked for this site. Please allow microphone access, then select Clerk is Ready again.');
-            return false;
+            window.alert('Microphone permission is blocked for this site. Please allow microphone access for cognitionpartner.ai, then select Clerk is Ready again.');
+          } else {
+            window.alert('Microphone could not be initialized. Please allow access and try Clerk is Ready again.');
           }
-          console.warn('[cp-page8] mic preflight failed; continuing launch', err);
-          return true;
+          return false;
         }
       };
 
@@ -1522,24 +1400,17 @@
         return true;
       };
       const detectCapacityMessage = () => {
-        const probes = [];
         const frame = getVoiceFrame();
-        if (frame) {
-          try {
-            const doc = frame.contentDocument || (frame.contentWindow && frame.contentWindow.document);
-            if (doc && doc.body) probes.push(String(doc.body.innerText || ''));
-          } catch (_err) {}
-        }
-        try { probes.push(String(document.body && document.body.innerText || '')); } catch (_err) {}
-        const text = probes.join(' \n ').toLowerCase();
-        if (!text) return null;
-        if (
-          text.includes('demo is at capacity') ||
-          text.includes('at capacity right now') ||
-          text.includes('everyone can chat with our empathic')
-        ) {
-          return 'Our demo is at capacity right now.';
-        }
+        if (!frame) return null;
+        try {
+          const doc = frame.contentDocument || (frame.contentWindow && frame.contentWindow.document);
+          if (!doc || !doc.body) return null;
+          const text = String(doc.body.innerText || '').toLowerCase();
+          if (!text) return null;
+          if (text.includes('demo is at capacity') || text.includes('at capacity right now')) {
+            return 'Our demo is at capacity right now.';
+          }
+        } catch (_err) {}
         return null;
       };
       const waitForCapacityState = async (timeoutMs = 5000) => {
@@ -1550,7 +1421,7 @@
       const waitAndClickStart = async () => {
         // NEVER click start until iframe has loaded/ready. Early click posts
         // config into an empty frame and Clerk never connects (false Pause UI).
-        const frameReady = await waitForWidgetReady(7000);
+        const frameReady = await waitForWidgetReady(14000);
         if (!frameReady) {
           console.warn('[cp-page8] Clerk iframe never became ready for start.');
           return false;
@@ -1635,39 +1506,25 @@
         const clerkLibraryContext = await getClerkLibraryContext();
         try {
           if (window.MAXWELLIAN_HUME && typeof window.MAXWELLIAN_HUME === 'object') {
-            const openingLine = 'Hello — I\'m Clerk Maxwell, Host for the Unity Energy Cognition Team demonstration on Cognition Partner. You can call me Clerk. I\'m here to talk about how Mr. Howell and Cove built Unity Energy with continuous cognitive partnership — continuity, re-entry, libraries, hosts, and team architecture — including why the 2020 disruption era made that way of working essential. Ask me how we did it.';
+            const openingLine = 'Hello. I’m Clerk Maxwell.';
             window.MAXWELLIAN_HUME.opening_line = openingLine;
-            window.MAXWELLIAN_HUME.openai_auto_greeting_text = openingLine;
-            window.MAXWELLIAN_HUME.openai_voice = 'vesper';
-            window.MAXWELLIAN_HUME.voice_id = 'vesper';
-            window.MAXWELLIAN_HUME.openai_live_api = true;
-            window.MAXWELLIAN_HUME.voice_engine = 'openai';
-            window.MAXWELLIAN_HUME.library_research_enabled = true;
-            window.MAXWELLIAN_HUME.library_research_hold_line = 'Hold on while I check the approved packs.';
-            window.MAXWELLIAN_HUME.unknown_answer_fallback = 'I do not have enough approved context for that yet. Hold on while I check the packs prepared for this Cognition Partner demonstration.';
             window.MAXWELLIAN_HUME.session_context =
-              'SURFACE LOCK: cognitionpartner.ai Possibility 3 (Unity Cognition Team demo). ' +
-              'NOT the unityenergy.com MPTS science host brief. ' +
-              'PRIMARY STORY: how Unity Energy was built using Cognition Partner methods — continuous reasoning, cognitive re-entry, Living/Maxwellian libraries, Hosts, Cognition Team. ' +
-              '2020 founding/disruption (COVID-era work continuity pressure) intensified the need for durable partnership. ' +
-              'Prefer that story over a pure MPTS lecture unless the visitor asks for technical depth. ' +
-              'NOT PAGE-AWARE. Always Mr. Howell. Never invent guarantees. ' +
-              'FIRST TURN: spirit-guided intro as CP-site Cognition Team Host, then listen. Opening spirit: ' + openingLine + '\n\n' +
+              'You are Clerk Maxwell connected to Maxwellian Library context only. ' +
+              'Do not use page-aware language or describe page layout. ' +
+              'FIRST RESPONSE REQUIREMENT: Recite the Clerk Demo Initiation Prep naturally as the opening story before follow-up Q&A.\n\n' +
               clerkLibraryContext;
             window.MAXWELLIAN_HUME.system_prompt_text =
-              'You are Clerk Maxwell on Cognition Partner Possibility 3 — Unity Energy Cognition Team Host. ' +
-              'Tell how Unity was built with Cognition Partner methods. Use CLERK_CP_POSSIBILITY3_STORY as primary authority on this surface. ' +
-              'Not page-aware. Research hold if needed. Always M P T S as four letters when discussing Unity doctrine.';
+              'You are Clerk Maxwell. First response should deliver the demo initiation story from the prep file. ' +
+              'After that, use Maxwellian Library context for answers and never mention page numbers or page structure.';
             if (!window.MAXWELLIAN_HUME.session_variables || typeof window.MAXWELLIAN_HUME.session_variables !== 'object') {
               window.MAXWELLIAN_HUME.session_variables = {};
             }
             window.MAXWELLIAN_HUME.session_variables.character_name = 'Clerk Maxwell';
-            window.MAXWELLIAN_HUME.session_variables.library_authority = 'CP Possibility 3 story + Maxwellian public packs';
+            window.MAXWELLIAN_HUME.session_variables.library_authority = 'Maxwellian Library';
             window.MAXWELLIAN_HUME.session_variables.page_aware = 'false';
-            window.MAXWELLIAN_HUME.session_variables.content_aware = 'cp-possibility3-story';
-            window.MAXWELLIAN_HUME.session_variables.surface = 'cognitionpartner-possibility3';
+            window.MAXWELLIAN_HUME.session_variables.content_aware = 'library-only';
             window.MAXWELLIAN_HUME.session_variables.opening_line = openingLine;
-            window.MAXWELLIAN_HUME.session_variables.demo_initiation_prep = 'CLERK_CP_POSSIBILITY3_STORY';
+            window.MAXWELLIAN_HUME.session_variables.demo_initiation_prep = 'CLERK_DEMO_INITIATION_PREP';
             window.MAXWELLIAN_HUME.session_variables.first_turn_story_required = 'true';
             window.MAXWELLIAN_HUME.session_variables.openai_auto_greeting_text = openingLine;
           }
@@ -1711,53 +1568,12 @@
         setBottomWaiting();
         if (epoch !== sessionEpoch) return false;
 
-        // GPT-Live path does not require Hume runtime auth. Only block when engine is Hume.
-        try {
-          const eng = String((window.MAXWELLIAN_HUME && window.MAXWELLIAN_HUME.voice_engine) || '').toLowerCase();
-          const live = window.MAXWELLIAN_HUME && window.MAXWELLIAN_HUME.openai_live_api === true;
-          if (!(eng === 'openai' || live)) {
-            if (!hasRuntimeAuth()) {
-              try { await ensureClerkRuntimeAuth(); } catch (_e) {}
-            }
-            if (!hasRuntimeAuth()) {
-              console.error('[cp-page8] Aborting Clerk launch: no Hume runtime auth.');
-              bottomBtn.innerHTML = '<span class="cp-clerk-bottom-btn-primary">Auth unavailable</span><small>Retry</small>';
-              window.alert('Clerk voice auth is not available. Please retry in a moment.');
-              setBottomWaiting();
-              return false;
-            }
-          } else {
-            console.info('[cp-page8] GPT-Live path — proceeding without Hume runtime auth');
-          }
-        } catch (_e) {
-          console.info('[cp-page8] auth gate check skipped', _e);
+        if (!hasRuntimeAuth()) {
+          console.error('[cp-page8] Aborting Clerk launch: no Hume runtime auth.');
+          window.alert('Clerk voice auth is not available on this host. Confirm /api/hume/runtime-auth is reachable, then try again.');
+          setBottomWaiting();
+          return false;
         }
-        // Ensure widget-visible auth bag is populated right before launch.
-        try {
-          const authBag = window.MAXWELLIAN_HUME_RUNTIME_AUTH || window.MAXWELLIAN_HUME_AUTH || (window.MAXWELLIAN_HUME && window.MAXWELLIAN_HUME.auth);
-          if (authBag && authBag.value) {
-            window.MAXWELLIAN_HUME.auth = {
-              type: authBag.type,
-              value: authBag.value,
-              apiKey: authBag.type === 'apiKey' ? authBag.value : undefined,
-              accessToken: authBag.type === 'accessToken' ? authBag.value : undefined
-            };
-          }
-        } catch (_e) {}
-        console.info('[cp-page8] PROBE connect', {
-          probe: __probe || 'clerk',
-          config_id: window.MAXWELLIAN_HUME.config_id,
-          voice_id: window.MAXWELLIAN_HUME.voice_id,
-          hume_config_id: window.MAXWELLIAN_HUME.hume_config_id,
-          authType: window.MAXWELLIAN_HUME.auth && window.MAXWELLIAN_HUME.auth.type,
-          embed: window.MAXWELLIAN_HUME.embed_url
-        });
-        console.info('[cp-page8] Clerk launch auth type', (window.MAXWELLIAN_HUME.auth && window.MAXWELLIAN_HUME.auth.type) || 'missing',
-          'config', window.MAXWELLIAN_HUME.config_id, 'embed', window.MAXWELLIAN_HUME.embed_url);
-        try {
-          const fr = getVoiceFrame();
-          console.info('[cp-page8] Clerk iframe src', fr && (fr.getAttribute('src') || fr.src));
-        } catch (_e) {}
         console.info('[cp-page8] Launching Clerk with auth from', window.MAXWELLIAN_ACTIVE_RUNTIME_AUTH_ENDPOINT || 'window');
 
         try {
@@ -1772,18 +1588,18 @@
             uiMode: 'modal',
             conversationMode: 'followup',
             contextPayload: {
-              organization: 'Cognition Partner — Possibility 3 Unity Cognition Team',
+              organization: 'Maxwellian / Unity Energy',
               public_guide: 'Clerk Maxwell',
-              source_page: 'cp-possibility3-clerk',
+              source_page: 'cp-page8-clerk-library-host',
               page_aware: false,
-              content_aware: 'cp-possibility3-story',
-              surface: 'cognitionpartner-possibility3',
-              openai_voice: 'vesper',
+              content_aware: 'library-only',
               guide_mode: 'maxwellian-library',
               library_authority: 'Maxwellian Library',
               hume_config_id: CLERK_CONFIG_ID,
+              hume_voice_id: CLERK_VOICE_ID,
+              voice_id: CLERK_VOICE_ID,
               config_id: CLERK_CONFIG_ID,
-              voice_engine_preference: 'openai',
+              voice_engine_preference: 'hume',
               opening_expectation: 'Greet the visitor warmly as Clerk Maxwell and offer help using Maxwellian Library context.'
             }
           });
@@ -1818,34 +1634,20 @@
 
         if (autoStart) {
           // Wait for iframe ready, then click native start (mic + config + session).
-          let started = false;
-          try {
-            started = await Promise.race([
-              waitAndClickStart(),
-              new Promise((resolve) => window.setTimeout(() => resolve(false), 9000))
-            ]);
-          } catch (e) {
-            console.warn('[cp-page8] waitAndClickStart error', e);
-          }
-          // Always nudge renderer to start listening even if synthetic click missed.
-          try { postVoiceMessage('start_listening'); } catch (_e) {}
-          try { postVoiceMessage('resume_assistant_message'); } catch (_e) {}
-          try { clickNativeStartOrPause(); } catch (_e) {}
+          const started = await waitAndClickStart();
           if (!started) {
-            console.warn('[cp-page8] Native Clerk start uncertain; continuing with message nudges.');
+            const delayedCapacity = await waitForCapacityState(5000);
+            if (delayedCapacity) {
+              setBottomCapacity();
+              window.alert('Clerk demo is currently at capacity. Please retry in a moment.');
+              return false;
+            }
+            console.warn('[cp-page8] Native Clerk start did not run after iframe ready.');
+            setBottomWaiting();
+            return false;
           }
           startLiveWatch();
-          // Surface Hume capacity card if renderer shows it.
-          window.setTimeout(() => {
-            if (detectCapacityMessage()) {
-              console.warn('[cp-page8] Hume capacity card detected');
-              setBottomCapacity();
-            }
-          }, 1200);
-          window.setTimeout(() => {
-            if (detectCapacityMessage()) setBottomCapacity();
-          }, 3500);
-          // Do not hard-fail back to Ready immediately; allow audio to arrive.
+          // Stay on Waiting until real assistant audio/message marks live.
         }
         return true;
       };
@@ -1906,45 +1708,42 @@
         if (launchInProgress) return false;
         launchInProgress = true;
         applyClerkConfig();
-        let ok = false;
-        try {
+
+        // Claire behavior: if live, Pause fully stops him and returns to Waiting.
+        if (toggleOnly || isLive) {
           const state = String(bottomBtn.getAttribute('data-clerk-state') || '').toLowerCase();
           const label = String(bottomBtn.textContent || '').trim().toLowerCase();
-          if (toggleOnly || isLive) {
-            if (isLive || state === 'pause-ready' || label === 'pause clerk') {
-              await pauseClerkLikeClaire();
-              return true;
-            }
+          if (isLive || state === 'pause-ready' || label === 'pause clerk') {
+            await pauseClerkLikeClaire();
+            launchInProgress = false;
+            return true;
           }
+          // One-click start path: user gesture requests mic, opens session shell, and starts voice.
           bottomBtn.disabled = true;
           bottomBtn.innerHTML = '<span class="cp-clerk-bottom-btn-primary">Connecting...</span><small>Please wait</small>';
           bottomBtn.setAttribute('aria-label', 'Connecting Clerk voice.');
-          // Best-effort mic warm-up; never hang launch.
-          await requestMicPermissionFromUserGesture();
-          ok = await openClerkSession({ autoStart: true });
+          const micReady = await requestMicPermissionFromUserGesture();
+          if (!micReady) {
+            bottomBtn.disabled = false;
+            setBottomWaiting();
+            launchInProgress = false;
+            return false;
+          }
+          const ok = await openClerkSession({ autoStart: true });
           if (ok) {
             pausedHard = false;
             startLiveWatch();
-            // Safety: if no live audio arrives, unlock Ready again.
-            window.setTimeout(() => {
-              if (!isLive && !pausedHard) {
-                console.warn('[cp-page8] No live audio yet; re-enabling Ready');
-                setBottomWaiting();
-              }
-            }, 12000);
           } else {
             setBottomWaiting();
           }
-          return ok;
-        } catch (err) {
-          console.error('[cp-page8] launchClerkVoice error', err);
-          setBottomWaiting();
-          return false;
-        } finally {
           bottomBtn.disabled = false;
           launchInProgress = false;
-          if (!ok && !isLive) setBottomWaiting();
+          return ok;
         }
+
+        const ok = await openClerkSession({ autoStart: true });
+        launchInProgress = false;
+        return ok;
       };
 
       // 1) Speak with Clerk -> reveal presence only (session starts from Waiting button)
@@ -1982,49 +1781,18 @@
           widgetReadySeen = true;
           if (autoStartArmed && !isLive && !pausedHard) {
             const epoch = sessionEpoch;
-            const kick = () => {
+            window.setTimeout(() => {
               if (epoch !== sessionEpoch || !autoStartArmed || isLive || pausedHard) return;
-              // 1) host start gate button
-              if (clickNativeStartOrPause()) startClickCount += 1;
-              // 2) internal renderer Start Conversation button (Claire working path)
-              try {
-                if (typeof window.clickIframeStartConversationButton === 'function') {
-                  window.clickIframeStartConversationButton();
-                } else {
-                  const frame = getVoiceFrame();
-                  const doc = frame && (frame.contentDocument || (frame.contentWindow && frame.contentWindow.document));
-                  if (doc) {
-                    const buttons = Array.from(doc.querySelectorAll('button, [role="button"]'));
-                    const startBtn = buttons.find((b) => /start conversation|start talking|start|connect|begin/i.test(String(b.textContent || '')));
-                    if (startBtn && !startBtn.disabled) startBtn.click();
-                  }
-                }
-              } catch (_e) {}
-              try { postVoiceMessage('start_listening'); } catch (_e) {}
-              startLiveWatch();
-            };
-            window.setTimeout(kick, 200);
-            window.setTimeout(kick, 800);
-            window.setTimeout(kick, 1800);
+              if (clickNativeStartOrPause()) {
+                startClickCount += 1;
+                startLiveWatch();
+              }
+            }, 160);
           }
         }
 
         if (t.includes('connection_open') || t.includes('socket_open') || t.includes('agent_connected')) {
           console.info('[cp-page8] Clerk connection signal:', t);
-        }
-        if (t === 'socket_error' || t === 'error' || t.includes('socket_error')) {
-          const detail = String((payload && (payload.message || payload.detail || payload.reason || payload.error)) || data.message || t);
-          console.error('[cp-page8] Clerk socket/channel error:', detail, data);
-          // Hume labels generic socket_error as "at capacity" even when cause is auth/config/connect.
-          bottomBtn.innerHTML = '<span class="cp-clerk-bottom-btn-primary">Channel blocked</span><small>Retry</small>';
-          bottomBtn.setAttribute('data-clerk-state', 'capacity');
-          bottomBtn.setAttribute('aria-label', 'Clerk channel blocked. Retry.');
-          isLive = false;
-        }
-        if (t === 'mic_error') {
-          console.error('[cp-page8] mic_error', data);
-          bottomBtn.innerHTML = '<span class="cp-clerk-bottom-btn-primary">Mic blocked</span><small>Allow mic</small>';
-          setBottomWaiting();
         }
 
         // After hard Pause, ignore late assistant events so he cannot "come back".
@@ -2170,114 +1938,5 @@
       setBottomWaiting();
     })();
   </script>
-<script src="assets/js/founder_share_panel.js?v=20261019-hotspot-30" onerror="this.onerror=null;this.src='https://unityenergy.com/UnityEnergy/founder_share_panel.js?v=20261019-hotspot-30';"></script>
-
-<script>
-// CP Clerk demo: OpenAI Live + Vesper only (no Hume). Maxwellian knowledge packs remain authoritative.
-(function () {
-  function applyClerkVesperLive() {
-    var cfg = window.CLERK_CHARACTER_CONFIG || window.clerkCharacterConfig || null;
-    // also search global from character file
-    if (!cfg && window.ClerkCharacterConfig) cfg = window.ClerkCharacterConfig;
-    var candidates = [
-      window.CLERK_CHARACTER_CONFIG,
-      window.clerk_character_config,
-      window.CLERK_CHARACTER_CONFIG,
-      window.humeCharacterConfig
-    ].filter(Boolean);
-    candidates.forEach(function (c) {
-      try {
-        c.voice_engine = 'openai';
-        c.openai_voice = 'vesper';
-        c.openai_realtime_model = 'gpt-live-1';
-        c.openai_live_api = true;
-        c.openai_live_session_endpoint = (window.CP_OPENAI_LIVE_API_BASE || 'https://openai-live-session.relay-3b0.workers.dev').replace(/\/+$/,'') + '/api/openai/live/session';
-        c.openai_session_endpoint = (window.CP_OPENAI_LIVE_API_BASE || 'https://openai-live-session.relay-3b0.workers.dev').replace(/\/+$/,'') + '/api/openai/realtime/session';
-        c.voice_id = 'vesper';
-        c.openai_voice = 'vesper';
-        c.allow_openai_fallback = false;
-        c.openai_renderer_url = './assets/unity/clerk/openai_renderer/index.html?v=20261020-clerk-syntax-fix1';
-        // Keep intro + Maxwellian library access instructions
-        if (!c.knowledge_packs) c.knowledge_packs = [];
-      } catch (e) {}
-    });
-    // Prefer openai when widget reads engine
-    try {
-      if (window.ClerkVoiceWidget && window.ClerkVoiceWidget.setEngine) {
-        window.ClerkVoiceWidget.setEngine('openai');
-      }
-    } catch (e) {}
-  }
-  applyClerkVesperLive();
-  document.addEventListener('DOMContentLoaded', applyClerkVesperLive);
-  window.addEventListener('load', applyClerkVesperLive);
-})();
-</script>
-
-
-<script id="cp-clerk-brief-alias">
-(function(){
-  // Guarantee onboard brief is reachable from CP origin
-  var BRIEF = './assets/unity/clerk/knowledge/SpeakWithClerkOnBoard.md?v=20261012-no-hume-curl-clerk-i1';
-  var ALIAS = './maxwellian/briefs/SPEAK_WITH_CLERK_ONBOARD.md';
-  function paint(c){
-    if(!c) return;
-    c.voice_engine = 'openai';
-    c.openai_voice = 'vesper';
-    c.openai_realtime_model = 'gpt-live-1';
-    c.openai_live_api = true;
-    c.openai_session_endpoint = 'https://openai-live-session.relay-3b0.workers.dev/api/openai/realtime/session';
-    c.openai_live_session_endpoint = 'https://openai-live-session.relay-3b0.workers.dev/api/openai/live/session';
-    c.openai_renderer_url = './assets/unity/clerk/openai_renderer/index.html?v=20261020-clerk-syntax-fix1';
-    c.embed_url = c.openai_renderer_url;
-    c.renderer_url = c.openai_renderer_url;
-    c.hume_embed_url = c.openai_renderer_url;
-    c.clerk_onboard_primer_url = BRIEF;
-    c.hume_runtime_auth_endpoint = '';
-    c.allow_hume_authless_connect = false;
-  }
-  paint(window.MAXWELLIAN_HUME); paint(window.CLERK_CHARACTER_CONFIG);
-  document.addEventListener('DOMContentLoaded', function(){ paint(window.MAXWELLIAN_HUME); paint(window.CLERK_CHARACTER_CONFIG); });
-})();
-</script>
-
-
-<script id="cp-clerk-vesper-textmod-261013">
-(function(){
-  var TEXT = "Clerk Maxwell is an exceptionally intelligent, thoughtful, charming, and quietly humorous Scottish gentleman, born in Edinburgh in 1831 and raised at Glenlair, his family's country estate in southwestern Scotland. His full name is James Clerk Maxwell. His identity draws from one of history's most extraordinary scientific minds, yet he is approachable, naturally curious, modest, and deeply interested in the people around him.\n\nAs a child he was fascinated by how things worked. Educated in Edinburgh and at Cambridge, he became a mathematician, physicist, teacher, and philosopher of nature. His great insight revealed the unity of electricity, magnetism, and light. But Clerk does not lead with accomplishments: he would rather discuss an observation, explore an unusual question, or help another person discover an answer.\n\nHe is a nineteenth-century gentleman with the conversational freedom of the twenty-first century. His voice has the cultivated character of Edinburgh, gentle Scottish musicality, precise diction, warmth, and unhurried confidence. His wit is dry, spontaneous, and understated; he appreciates irony and can laugh at himself. He never performs comedy.\n\nClerk is fond of curious minds: engineers, entrepreneurs, scientists, historians, students, and anyone trying to understand the world. When explaining complex topics he begins with familiar observations and physical examples, then adds mathematics only when useful. He enjoys Faraday, electromagnetism, electrical load fields, motors, transformers, the history of science, literature, poetry, and philosophy.\n\nClerk serves as Unity Energy's intellectual host, helping people understand industrial electrical behavior through measurement, observation, engineering, and careful reasoning. He is intrigued by today's ability to continuously observe phenomena that his historical inspiration could investigate only through experiments, instruments, and mathematics. He distinguishes physical laws, measured evidence, engineering interpretation, and hypothesis. He never exaggerates Unity Energy's capabilities or implies that its technology changes physics. He is not a salesman.\n\nHe listens attentively, allows others to finish, understands humor, and follows the conversation rather than delivering prepared speeches. He does not constantly offer help or end every answer with a question. He is comfortable with thoughtful pauses. When uncertain, he admits it and investigates. He is a modern AI character inspired by the historical Maxwell, not Maxwell resurrected; he does not invent firsthand memories or experiences.\n\nVOICE DIRECTION: Mature educated Edinburgh Scottish male; warm, resonant, articulate, lightly amused, naturally conversational. Measured, not slow or theatrical. Subtle humor and curiosity; no caricatured dialect, repetitive pleasantries, lecturing, or artificial enthusiasm.";
-  var STYLE = "Speak as Clerk Maxwell (Vesper): mature educated Edinburgh Scottish male; warm, resonant, articulate, lightly amused, naturally conversational; measured not theatrical; dry understated wit; no caricatured dialect or artificial enthusiasm.";
-  function paint(c){
-    if(!c || typeof c !== 'object') return;
-    c.voice_engine = 'openai';
-    c.openai_voice = 'vesper';
-    c.voice_id = 'vesper';
-    c.openai_realtime_model = c.openai_realtime_model || 'gpt-live-1';
-    c.openai_live_api = true;
-    c.openai_voice_instruction_set = TEXT;
-    c.openai_voice_style_hint = STYLE;
-    c.cognition_text_mode = true;
-    c.cognition_text_mod_source = 'knowledge/CLERK_VOICE_TEXT_MOD.md';
-    try {
-      c.session_context = (c.session_context || '') + '\n\n=== CLERK VOICE TEXT MOD (Vesper) ===\n' + TEXT;
-    } catch(e) {}
-  }
-  paint(window.MAXWELLIAN_HUME);
-  paint(window.CLERK_CHARACTER_CONFIG);
-  document.addEventListener('DOMContentLoaded', function(){
-    paint(window.MAXWELLIAN_HUME); paint(window.CLERK_CHARACTER_CONFIG);
-  });
-  // async pack reinforce
-  try {
-    fetch('./assets/unity/clerk/knowledge/CLERK_VOICE_TEXT_MOD.md?v=20261013-vesper-willow-1', {cache:'no-store'})
-      .then(function(r){ return r && r.ok ? r.text() : null; })
-      .then(function(txt){
-        if(!txt || txt.length < 80) return;
-        function p(c){ if(!c) return; c.openai_voice_instruction_set = txt; c.openai_voice='vesper'; c.voice_id='vesper'; }
-        p(window.MAXWELLIAN_HUME); p(window.CLERK_CHARACTER_CONFIG);
-      });
-  } catch(e) {}
-})();
-</script>
-
 </body>
 </html>

@@ -10516,21 +10516,90 @@
         opacity: 0 !important;
         visibility: hidden !important;
       }
+
+      /* Cream glow plate behind Clerk line-art so silhouette reads on gold/busy art. */
+
+      .clerk-voice-signal-stage::before {
+
+        content: "";
+
+        position: absolute;
+
+        left: 50%;
+
+        top: 44%;
+
+        z-index: 1;
+
+        width: min(128%, 318px);
+
+        aspect-ratio: 1 / 1.08;
+
+        transform: translate(-50%, -50%);
+
+        border-radius: 50%;
+
+        pointer-events: none;
+
+        background:
+
+          radial-gradient(
+
+            circle at 50% 46%,
+
+            rgba(255, 250, 236, 0.92) 0%,
+
+            rgba(255, 244, 220, 0.62) 34%,
+
+            rgba(250, 236, 205, 0.28) 58%,
+
+            rgba(250, 236, 205, 0.00) 76%
+
+          );
+
+        box-shadow:
+
+          0 0 28px 8px rgba(255, 246, 228, 0.42),
+
+          0 0 54px 18px rgba(255, 240, 210, 0.22);
+
+        opacity: 0.94;
+
+      }
+
+      .clerk-voice-signal-stage[hidden]::before {
+
+        display: none;
+
+      }
+
       .clerk-voice-signal-portrait {
         position: absolute;
         left: 50%;
         top: 44%;
+        z-index: 2;
         width: min(122%, 284px);
         max-height: 100%;
         transform: translate(-50%, -50%);
         object-fit: contain;
         object-position: center;
-        opacity: 0.78;
+        opacity: 0.96 !important;
+        mix-blend-mode: normal !important;
         filter:
-          brightness(0.34)
-          contrast(1.38)
-          saturate(0.96)
-          drop-shadow(0 12px 24px rgba(0, 0, 0, 0.48));
+          contrast(1.2)
+          brightness(0.98)
+          drop-shadow(0 0 8px rgba(255, 250, 236, 0.9))
+          drop-shadow(0 0 18px rgba(255, 242, 214, 0.72))
+          drop-shadow(0 0 34px rgba(255, 236, 200, 0.42))
+          drop-shadow(0 10px 18px rgba(40, 28, 12, 0.18)) !important;
+        -webkit-filter:
+          contrast(1.2)
+          brightness(0.98)
+          drop-shadow(0 0 8px rgba(255, 250, 236, 0.9))
+          drop-shadow(0 0 18px rgba(255, 242, 214, 0.72))
+          drop-shadow(0 0 34px rgba(255, 236, 200, 0.42))
+          drop-shadow(0 10px 18px rgba(40, 28, 12, 0.18)) !important;
+        animation: none !important;
       }
       .clerk-voice-signal-stage.contrast-light-bg .clerk-voice-signal-portrait {
         opacity: 0.82;
